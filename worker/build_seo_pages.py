@@ -83,16 +83,23 @@ def render_page(title: str, description: str, canonical_path: str, base_url: str
 """
 
 
-def build_peak_page(loc: dict[str, Any], nearby: list[dict[str, Any]], generated_at: str, base_url: str) -> str:
+def build_peak_page(
+    loc: dict[str, Any],
+    nearby: list[dict[str, Any]],
+    generated_at: str,
+    base_url: str,
+    daily_override: list[dict[str, Any]] | None = None,
+) -> str:
     cond = loc.get("conditions", {})
     cams = loc.get("cams", [])
-    daily = loc.get("daily_forecast", [])
+    daily = daily_override if daily_override is not None else loc.get("daily_forecast", [])
     vis = cond.get("visibility_status", "Unknown")
     temp = cond.get("temp_c", "--")
     snow = cond.get("snow_24h_cm", "--")
     wind = cond.get("wind_kmh", "--")
     cloud = cond.get("cloud_cover_pct", "--")
     freeze = cond.get("freezing_level_m", "--")
+    tz_label = loc.get("timezone") or f"UTC{round(float(loc['lng']) / 15):+d}"
     region_slug = slugify(loc["macro_region"])
 
     cam_blocks = []
@@ -167,7 +174,7 @@ def build_peak_page(loc: dict[str, Any], nearby: list[dict[str, Any]], generated
       <div class="metric-box"><span class="metric-label">Cloud Cover</span><strong class="metric-val">{esc(cloud)}%</strong></div>
       <div class="metric-box"><span class="metric-label">Wind Speed</span><strong class="metric-val">{esc(wind)} km/h</strong></div>
       <div class="metric-box"><span class="metric-label">Freezing Level</span><strong class="metric-val">{esc(freeze)} m</strong></div>
-      <div class="metric-box"><span class="metric-label">Timezone</span><strong class="metric-val">{esc(loc['timezone'])}</strong></div>
+      <div class="metric-box"><span class="metric-label">Timezone</span><strong class="metric-val">{esc(tz_label)}</strong></div>
     </section>
 
     <section class="seo-section">
@@ -316,11 +323,22 @@ def build_all(data_path: Path, web_dir: Path, base_url: str = "") -> None:
 
     urls: list[str] = ["/"]
 
+    forecasts_dir = data_path.parent / "forecasts"
+    forecast_cache: dict[str, list[dict[str, Any]]] = {}
+
     for loc in locations:
         nearby = [n for n in by_region[loc["macro_region"]] if n["id"] != loc["id"]][:6]
+        gkey = loc.get("grid_key")
+        daily = loc.get("daily_forecast")
+        if daily is None and gkey:
+            if gkey not in forecast_cache:
+                fpath = forecasts_dir / f"{gkey}.json"
+                forecast_cache[gkey] = json.loads(fpath.read_text(encoding="utf-8")) if fpath.exists() else []
+            daily = forecast_cache[gkey]
+
         out_file = web_dir / "cam" / loc["id"] / "index.html"
         out_file.parent.mkdir(parents=True, exist_ok=True)
-        out_file.write_text(build_peak_page(loc, nearby, generated_at, base_url), encoding="utf-8")
+        out_file.write_text(build_peak_page(loc, nearby, generated_at, base_url, daily_override=daily), encoding="utf-8")
         urls.append(f"/cam/{loc['id']}/")
 
     for macro_region, peaks in by_region.items():

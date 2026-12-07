@@ -1,4 +1,4 @@
-/* PeakView Frontend Application (MapLibre GL JS + Interactive Resort Pins + Country/Region Explorer) */
+/* PeakView Frontend Application (Hybrid WebGL + Viewport HTML Pins + Global 64-Country Explorer) */
 
 const LIBERTY_STYLE = "https://tiles.openfreemap.org/styles/liberty";
 const TOPO_RASTER_STYLE = {
@@ -21,6 +21,9 @@ const TOPO_RASTER_STYLE = {
   ]
 };
 
+const MAX_HTML_PINS_IN_VIEW = 120;
+const MAX_SIDEBAR_RESORTS = 120;
+
 const state = {
   locations: [],
   filtered: [],
@@ -32,7 +35,9 @@ const state = {
   filters: new Set(),
   selectedId: null,
   map: null,
-  markers: []
+  mapReady: false,
+  markers: [],
+  forecastCache: new Map()
 };
 
 function esc(str) {
@@ -43,14 +48,10 @@ function esc(str) {
     .replace(/"/g, "&quot;");
 }
 
-/**
- * Compute approximate solar elevation angle (degrees) for a given lat/lng and Date.
- */
 function getSolarInfo(lat, lng, date = new Date()) {
   const rad = Math.PI / 180;
   const start = new Date(Date.UTC(date.getUTCFullYear(), 0, 0));
-  const diff = date - start;
-  const dayOfYear = Math.floor(diff / 86400000);
+  const dayOfYear = Math.floor((date - start) / 86400000);
   const utcHours = date.getUTCHours() + date.getUTCMinutes() / 60 + date.getUTCSeconds() / 3600;
 
   const gamma = ((2 * Math.PI) / 365) * (dayOfYear - 1 + (utcHours - 12) / 24);
@@ -69,8 +70,7 @@ function getSolarInfo(lat, lng, date = new Date()) {
       0.040849 * Math.sin(2 * gamma));
 
   const trueSolarMin = (utcHours * 60 + eqTime + 4 * lng + 1440) % 1440;
-  const hourAngleDeg = trueSolarMin / 4 - 180;
-  const ha = hourAngleDeg * rad;
+  const ha = (trueSolarMin / 4 - 180) * rad;
   const latRad = lat * rad;
 
   const cosZenith =
@@ -87,18 +87,34 @@ function getSolarInfo(lat, lng, date = new Date()) {
   return { status: "Nighttime (Cam Dark)", badgeClass: "badge-night", elev: Math.round(elevationDeg) };
 }
 
-function formatLocalTime(timezone) {
-  try {
-    return new Intl.DateTimeFormat("en-US", {
-      timeZone: timezone,
-      weekday: "short",
-      hour: "2-digit",
-      minute: "2-digit",
-      hour12: false
-    }).format(new Date());
-  } catch {
-    return "Local time unavailable";
+function formatLocalTime(timezone, lng) {
+  if (timezone) {
+    try {
+      return new Intl.DateTimeFormat("en-US", {
+        timeZone: timezone,
+        weekday: "short",
+        hour: "2-digit",
+        minute: "2-digit",
+        hour12: false
+      }).format(new Date());
+    } catch {
+      // Fallback below
+    }
   }
+  const offsetHours = Math.round(Number(lng || 0) / 15);
+  const shifted = new Date(Date.now() + offsetHours * 3600000);
+  const hh = String(shifted.getUTCHours()).padStart(2, "0");
+  const mm = String(shifted.getUTCMinutes()).padStart(2, "0");
+  const sign = offsetHours >= 0 ? `+${offsetHours}` : String(offsetHours);
+  return `~${hh}:${mm} (UTC${sign})`;
+}
+
+function formatRegionCountry(loc) {
+  if (!loc.region) return loc.country || "";
+  if (loc.country && loc.region.toLowerCase().includes(loc.country.toLowerCase())) {
+    return loc.region;
+  }
+  return loc.country ? `${loc.region}, ${loc.country}` : loc.region;
 }
 
 function getPinAppearance(loc) {
@@ -106,26 +122,16 @@ function getPinAppearance(loc) {
   if (state.mode === "winter") {
     const snow = Number(c.snow_24h_cm || 0);
     const temp = Number(c.temp_c ?? 5);
-    if (snow >= 10) {
-      return { color: "#22d3ee", label: `❄ ${snow}cm` };
-    }
-    if (snow > 0) {
-      return { color: "#7dd3fc", label: `❄ ${snow}cm` };
-    }
-    if (temp <= 0) {
-      return { color: "#a5b4fc", label: `❄ ${temp}°` };
-    }
+    if (snow >= 10) return { color: "#22d3ee", label: `❄ ${snow}cm` };
+    if (snow > 0) return { color: "#7dd3fc", label: `❄ ${snow}cm` };
+    if (temp <= 0) return { color: "#a5b4fc", label: `❄ ${temp}°` };
     return { color: "#fbbf24", label: `${temp}°` };
   }
 
   const vis = c.visibility_status || "";
   const cloud = c.cloud_cover_pct ?? "--";
-  if (vis === "Clear Views") {
-    return { color: "#34d399", label: `☀ ${cloud}%` };
-  }
-  if (vis === "Partial Clouds") {
-    return { color: "#fbbf24", label: `⛅ ${cloud}%` };
-  }
+  if (vis === "Clear Views") return { color: "#34d399", label: `☀ ${cloud}%` };
+  if (vis === "Partial Clouds") return { color: "#fbbf24", label: `⛅ ${cloud}%` };
   return { color: "#cbd5e1", label: `☁ ${cloud}%` };
 }
 
@@ -145,6 +151,25 @@ function matchesConditionFilters(loc) {
   return true;
 }
 
+function toGeoJSON(locations) {
+  return {
+    type: "FeatureCollection",
+    features: locations.map((loc) => ({
+      type: "Feature",
+      geometry: {
+        type: "Point",
+        coordinates: [loc.lng, loc.lat]
+      },
+      properties: {
+        id: loc.id,
+        color: getPinAppearance(loc).color,
+        has_embed: (loc.cams || []).some((cam) => Boolean(cam.embed_url)),
+        selected: loc.id === state.selectedId
+      }
+    }))
+  };
+}
+
 function applyFilters() {
   const q = state.search.trim().toLowerCase();
   state.filtered = state.locations.filter((loc) => {
@@ -160,7 +185,8 @@ function applyFilters() {
   document.getElementById("visible-count").textContent = `${state.filtered.length} peaks`;
   updateAreaBreadcrumb();
   renderSidebar();
-  renderMapMarkers();
+  updateWebGLLayer();
+  renderViewportMarkers();
 }
 
 function updateAreaBreadcrumb() {
@@ -206,7 +232,7 @@ function renderModeUI() {
       <span class="legend-item"><i class="legend-dot" style="background:#7dd3fc"></i>Fresh Snow (&lt;10 cm)</span>
       <span class="legend-item"><i class="legend-dot" style="background:#a5b4fc"></i>Cold / Dry (&le;0&deg;C)</span>
       <span class="legend-item"><i class="legend-dot" style="background:#fbbf24"></i>Above 0&deg;C</span>
-      <span class="legend-item"><span class="pin-cam-dot"></span>Live Video Embed</span>
+      <span class="legend-item"><span class="pin-cam-dot"></span>Zoom in for live pin badges</span>
     `;
   } else {
     explainer.textContent = "Hiking & Views: pins show summit view clarity & clouds (sorted by clearest skies)";
@@ -214,9 +240,17 @@ function renderModeUI() {
       <span class="legend-item"><i class="legend-dot" style="background:#34d399"></i>Clear Views (&lt;30% cloud)</span>
       <span class="legend-item"><i class="legend-dot" style="background:#fbbf24"></i>Partial Clouds (30-70%)</span>
       <span class="legend-item"><i class="legend-dot" style="background:#cbd5e1"></i>Cloudy / Fog (&gt;70%)</span>
-      <span class="legend-item"><span class="pin-cam-dot"></span>Live Video Embed</span>
+      <span class="legend-item"><span class="pin-cam-dot"></span>Zoom in for live pin badges</span>
     `;
   }
+}
+
+function wireAreaShortcuts(container) {
+  container.querySelectorAll("[data-area-type]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      selectArea(btn.dataset.areaType, btn.dataset.areaVal, true);
+    });
+  });
 }
 
 function renderSidebar() {
@@ -225,7 +259,6 @@ function renderSidebar() {
   const hasArea = Boolean(state.areaType && state.areaValue);
   const hasConditionFilter = state.filters.size > 0;
 
-  // When browsing the world without an area/search/filter selected, show Countries & Regions selector
   if (!hasArea && !hasSearch && !hasConditionFilter) {
     const regionMap = new Map();
     const countryMap = new Map();
@@ -236,7 +269,7 @@ function renderSidebar() {
     });
 
     const regionCards = [...regionMap.entries()]
-      .sort((a, b) => a[0].localeCompare(b[0]))
+      .sort((a, b) => b[1] - a[1])
       .map(([region, count]) => {
         const subset = state.locations.filter((l) => l.macro_region === region);
         const snowy = subset.filter((l) => Number(l.conditions?.snow_24h_cm || 0) > 0).length;
@@ -246,7 +279,7 @@ function renderSidebar() {
           <button type="button" class="area-card" data-area-type="region" data-area-val="${esc(region)}">
             <div>
               <div class="area-card-name">${esc(region)}</div>
-              <div class="area-card-sub">${count} resorts &middot; ${stat}</div>
+              <div class="area-card-sub">${count} mountains &middot; ${stat}</div>
             </div>
             <span>&rsaquo;</span>
           </button>
@@ -255,7 +288,7 @@ function renderSidebar() {
       .join("");
 
     const countryPills = [...countryMap.entries()]
-      .sort((a, b) => a[0].localeCompare(b[0]))
+      .sort((a, b) => b[1] - a[1])
       .map(
         ([country, count]) => `
         <button type="button" class="country-pill" data-area-type="country" data-area-val="${esc(country)}">
@@ -266,21 +299,16 @@ function renderSidebar() {
       .join("");
 
     listEl.innerHTML = `
-      <div class="group-label">Select a Country (click to pan map)</div>
-      <div class="country-grid">${countryPills}</div>
-      <div class="group-label" style="margin-top:10px;">Select a Mountain Region</div>
+      <div class="group-label">Mountain Regions (${regionMap.size})</div>
       ${regionCards}
+      <div class="group-label" style="margin-top:10px;">All Countries (${countryMap.size}) — click to pan</div>
+      <div class="country-grid">${countryPills}</div>
     `;
 
-    listEl.querySelectorAll("[data-area-type]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        selectArea(btn.dataset.areaType, btn.dataset.areaVal, true);
-      });
-    });
+    wireAreaShortcuts(listEl);
     return;
   }
 
-  // Otherwise, show matching resorts (and any matching country shortcuts when searching)
   let areaShortcutsHtml = "";
   if (hasSearch && !hasArea) {
     const q = state.search.trim().toLowerCase();
@@ -291,8 +319,8 @@ function renderSidebar() {
 
     if (matchingCountries.length || matchingRegions.length) {
       const pills = [
-        ...matchingCountries.map((c) => `<button type="button" class="country-pill" data-area-type="country" data-area-val="${esc(c)}">Pan to ${esc(c)}</button>`),
-        ...matchingRegions.map((r) => `<button type="button" class="country-pill" data-area-type="region" data-area-val="${esc(r)}">Pan to ${esc(r)}</button>`)
+        ...matchingCountries.slice(0, 8).map((c) => `<button type="button" class="country-pill" data-area-type="country" data-area-val="${esc(c)}">Pan to ${esc(c)}</button>`),
+        ...matchingRegions.slice(0, 6).map((r) => `<button type="button" class="country-pill" data-area-type="region" data-area-val="${esc(r)}">Pan to ${esc(r)}</button>`)
       ].join("");
       areaShortcutsHtml = `<div class="group-label">Jump to Area</div><div class="country-grid">${pills}</div>`;
     }
@@ -311,11 +339,13 @@ function renderSidebar() {
     return Number(a.conditions?.cloud_cover_pct ?? 100) - Number(b.conditions?.cloud_cover_pct ?? 100);
   });
 
-  const resortItems = sorted
+  const sliced = sorted.slice(0, MAX_SIDEBAR_RESORTS);
+  const resortItems = sliced
     .map((loc) => {
       const c = loc.conditions || {};
       const selected = loc.id === state.selectedId ? "selected" : "";
       const hasEmbed = (loc.cams || []).some((cam) => cam.embed_url);
+      const camCount = (loc.cams || []).length;
       const metric =
         state.mode === "winter"
           ? `${c.snow_24h_cm ?? 0} cm snow`
@@ -327,7 +357,7 @@ function renderSidebar() {
             <span>${esc(c.temp_c ?? "--")}&deg;C</span>
           </span>
           <span class="peak-item-meta">
-            <span>${esc(formatRegionCountry(loc))}</span>
+            <span>${esc(formatRegionCountry(loc))} (${camCount} cam${camCount === 1 ? "" : "s"})</span>
             <span>${esc(metric)}</span>
           </span>
         </button>
@@ -335,7 +365,12 @@ function renderSidebar() {
     })
     .join("");
 
-  listEl.innerHTML = `${areaShortcutsHtml}<div class="group-label">Resorts &amp; Peaks (${sorted.length})</div>${resortItems}`;
+  const overflowNote =
+    sorted.length > MAX_SIDEBAR_RESORTS
+      ? `<p class="muted" style="padding:6px 4px">Showing top ${MAX_SIDEBAR_RESORTS} of ${sorted.length}. Use search or zoom in on the map to narrow down.</p>`
+      : "";
+
+  listEl.innerHTML = `${areaShortcutsHtml}<div class="group-label">Mountains &amp; Cams (${sorted.length})</div>${resortItems}${overflowNote}`;
   wireAreaShortcuts(listEl);
 
   listEl.querySelectorAll(".peak-item").forEach((btn) => {
@@ -343,24 +378,23 @@ function renderSidebar() {
   });
 }
 
-function wireAreaShortcuts(container) {
-  container.querySelectorAll("[data-area-type]").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      selectArea(btn.dataset.areaType, btn.dataset.areaVal, true);
-    });
-  });
-}
-
-function clearMarkers() {
+function clearHtmlMarkers() {
   state.markers.forEach((m) => m.remove());
   state.markers = [];
 }
 
-function renderMapMarkers() {
+function renderViewportMarkers() {
   if (!state.map) return;
-  clearMarkers();
+  clearHtmlMarkers();
 
-  state.filtered.forEach((loc) => {
+  const bounds = state.map.getBounds();
+  const inView = state.filtered.filter((loc) => bounds.contains([loc.lng, loc.lat]));
+
+  if (inView.length > MAX_HTML_PINS_IN_VIEW) {
+    return;
+  }
+
+  inView.forEach((loc) => {
     const appearance = getPinAppearance(loc);
     const hasEmbed = (loc.cams || []).some((cam) => cam.embed_url);
     const c = loc.conditions || {};
@@ -397,12 +431,42 @@ function renderMapMarkers() {
   });
 }
 
-function formatRegionCountry(loc) {
-  if (!loc.region) return loc.country || "";
-  if (loc.country && loc.region.toLowerCase().includes(loc.country.toLowerCase())) {
-    return loc.region;
+function attachWebGLLayers() {
+  const map = state.map;
+  if (!map.getSource("peaks")) {
+    map.addSource("peaks", {
+      type: "geojson",
+      data: toGeoJSON(state.filtered)
+    });
   }
-  return loc.country ? `${loc.region}, ${loc.country}` : loc.region;
+
+  if (!map.getLayer("peaks-dots")) {
+    map.addLayer({
+      id: "peaks-dots",
+      type: "circle",
+      source: "peaks",
+      paint: {
+        "circle-radius": [
+          "case",
+          ["get", "selected"],
+          9,
+          ["interpolate", ["linear"], ["zoom"], 1, 3.8, 5, 5.8, 9, 7.5]
+        ],
+        "circle-color": ["get", "color"],
+        "circle-stroke-width": ["case", ["get", "selected"], 2.5, 1.2],
+        "circle-stroke-color": ["case", ["get", "selected"], "#ffffff", "#0b1220"],
+        "circle-opacity": 0.92
+      }
+    });
+  }
+}
+
+function updateWebGLLayer() {
+  if (!state.map || !state.mapReady) return;
+  const source = state.map.getSource("peaks");
+  if (source) {
+    source.setData(toGeoJSON(state.filtered));
+  }
 }
 
 function selectPeak(id, fly = false) {
@@ -415,19 +479,36 @@ function selectPeak(id, fly = false) {
   window.history.replaceState({}, "", url);
 
   if (fly && state.map) {
-    state.map.flyTo({ center: [loc.lng, loc.lat], zoom: Math.max(state.map.getZoom(), 8.5), essential: true });
+    state.map.flyTo({ center: [loc.lng, loc.lat], zoom: Math.max(state.map.getZoom(), 8.2), essential: true });
   }
 
   renderSidebar();
-  renderMapMarkers();
+  updateWebGLLayer();
+  renderViewportMarkers();
   renderDrawer(loc);
+}
+
+async function loadGridForecast(gridKey) {
+  if (!gridKey) return [];
+  if (state.forecastCache.has(gridKey)) {
+    return state.forecastCache.get(gridKey);
+  }
+  try {
+    const resp = await fetch(`./data/forecasts/${encodeURIComponent(gridKey)}.json`);
+    if (!resp.ok) return [];
+    const data = await resp.json();
+    state.forecastCache.set(gridKey, data);
+    return data;
+  } catch {
+    return [];
+  }
 }
 
 function renderDrawer(loc) {
   const drawer = document.getElementById("detail-drawer");
   const c = loc.conditions || {};
   const solar = getSolarInfo(loc.lat, loc.lng);
-  const localTime = formatLocalTime(loc.timezone);
+  const localTime = formatLocalTime(loc.timezone, loc.lng);
   const vis = c.visibility_status || "Unknown";
   const elevFt = Math.round(loc.elevation_m * 3.28084);
 
@@ -464,20 +545,6 @@ function renderDrawer(loc) {
 
   const windyNearbyUrl = `https://www.windy.com/-Webcams/webcams?${loc.lat},${loc.lng},11`;
 
-  const outlookHtml = (loc.daily_forecast || [])
-    .slice(0, 7)
-    .map(
-      (d) => `
-      <div class="outlook-row">
-        <span>${esc(d.date)}</span>
-        <span>${esc(d.temp_min_c)}&deg; / ${esc(d.temp_max_c)}&deg;C</span>
-        <span>${esc(d.snow_cm)} cm</span>
-        <span>${esc(d.cloud_avg_pct)}% cld</span>
-      </div>
-    `
-    )
-    .join("");
-
   document.getElementById("drawer-content").innerHTML = `
     ${camsHtml}
     <a class="btn-secondary" href="${esc(windyNearbyUrl)}" target="_blank" rel="noopener">Explore Nearby Cams on Windy &rarr;</a>
@@ -493,13 +560,36 @@ function renderDrawer(loc) {
 
     <div>
       <h3 style="margin:0 0 8px;font-size:0.9rem;">7-Day Summit Outlook</h3>
-      <div class="outlook-list">${outlookHtml || '<p class="muted">Outlook unavailable.</p>'}</div>
+      <div class="outlook-list" id="drawer-outlook"><p class="muted">Loading 7-day forecast...</p></div>
     </div>
 
     <a class="btn-primary" href="./cam/${esc(loc.id)}/index.html">Open Full Peak Report &amp; Forecast &rarr;</a>
   `;
 
   drawer.classList.remove("hidden");
+
+  loadGridForecast(loc.grid_key).then((days) => {
+    if (state.selectedId !== loc.id) return;
+    const outlookEl = document.getElementById("drawer-outlook");
+    if (!outlookEl) return;
+    if (!days.length) {
+      outlookEl.innerHTML = `<p class="muted">7-day outlook unavailable.</p>`;
+      return;
+    }
+    outlookEl.innerHTML = days
+      .slice(0, 7)
+      .map(
+        (d) => `
+        <div class="outlook-row">
+          <span>${esc(d.date)}</span>
+          <span>${esc(d.temp_min_c)}&deg; / ${esc(d.temp_max_c)}&deg;C</span>
+          <span>${esc(d.snow_cm)} cm</span>
+          <span>${esc(d.cloud_avg_pct)}% cld</span>
+        </div>
+      `
+      )
+      .join("");
+  });
 }
 
 function initMap() {
@@ -511,6 +601,32 @@ function initMap() {
   });
 
   map.addControl(new maplibregl.NavigationControl(), "top-right");
+
+  map.on("style.load", () => {
+    state.mapReady = true;
+    attachWebGLLayers();
+    updateWebGLLayer();
+    renderViewportMarkers();
+  });
+
+  map.on("moveend", () => {
+    renderViewportMarkers();
+  });
+
+  map.on("click", "peaks-dots", (e) => {
+    const feature = e.features?.[0];
+    if (feature) {
+      selectPeak(feature.properties.id, true);
+    }
+  });
+
+  map.on("mouseenter", "peaks-dots", () => {
+    map.getCanvas().style.cursor = "pointer";
+  });
+  map.on("mouseleave", "peaks-dots", () => {
+    map.getCanvas().style.cursor = "";
+  });
+
   state.map = map;
 }
 
@@ -518,16 +634,6 @@ function populateAreaDropdown() {
   const select = document.getElementById("area-select");
   const countries = [...new Set(state.locations.map((l) => l.country))].sort();
   const regions = [...new Set(state.locations.map((l) => l.macro_region))].sort();
-
-  const countryGroup = document.createElement("optgroup");
-  countryGroup.label = "Countries";
-  countries.forEach((c) => {
-    const count = state.locations.filter((l) => l.country === c).length;
-    const opt = document.createElement("option");
-    opt.value = `country:${c}`;
-    opt.textContent = `${c} (${count})`;
-    countryGroup.appendChild(opt);
-  });
 
   const regionGroup = document.createElement("optgroup");
   regionGroup.label = "Mountain Regions";
@@ -539,8 +645,18 @@ function populateAreaDropdown() {
     regionGroup.appendChild(opt);
   });
 
-  select.appendChild(countryGroup);
+  const countryGroup = document.createElement("optgroup");
+  countryGroup.label = "Countries";
+  countries.forEach((c) => {
+    const count = state.locations.filter((l) => l.country === c).length;
+    const opt = document.createElement("option");
+    opt.value = `country:${c}`;
+    opt.textContent = `${c} (${count})`;
+    countryGroup.appendChild(opt);
+  });
+
   select.appendChild(regionGroup);
+  select.appendChild(countryGroup);
 }
 
 function wireEvents() {
@@ -567,6 +683,7 @@ function wireEvents() {
   document.getElementById("btn-basemap").addEventListener("click", (e) => {
     state.basemap = state.basemap === "liberty" ? "topo" : "liberty";
     e.currentTarget.classList.toggle("active", state.basemap === "topo");
+    state.mapReady = false;
     state.map.setStyle(state.basemap === "liberty" ? LIBERTY_STYLE : TOPO_RASTER_STYLE);
   });
 
