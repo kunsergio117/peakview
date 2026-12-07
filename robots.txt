@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://kunsergio117.github.io/peakview/sitemap.xml
