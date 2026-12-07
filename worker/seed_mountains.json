@@ -1065,6 +1065,196 @@
           "source_url": "https://www.windy.com/-Webcams/webcams?34.03,74.37,11"
         }
       ]
+    },
+    {
+      "id": "cn-chongli-wanlong",
+      "name": "Chongli (Wanlong / Genting)",
+      "region": "Zhangjiakou, Hebei",
+      "macro_region": "China Ski & Scenic Peaks",
+      "country": "China",
+      "category": ["ski"],
+      "lat": 40.9675,
+      "lng": 115.4142,
+      "elevation_m": 2110,
+      "timezone": "Asia/Shanghai",
+      "cams": [
+        {
+          "title": "Chongli / Zhangjiakou Windy Cams",
+          "type": "link",
+          "source_url": "https://www.windy.com/-Webcams/webcams?40.97,115.41,10"
+        }
+      ]
+    },
+    {
+      "id": "cn-yabuli",
+      "name": "Yabuli Ski Resort",
+      "region": "Harbin, Heilongjiang",
+      "macro_region": "China Ski & Scenic Peaks",
+      "country": "China",
+      "category": ["ski"],
+      "lat": 44.7775,
+      "lng": 128.4547,
+      "elevation_m": 1374,
+      "timezone": "Asia/Shanghai",
+      "cams": [
+        {
+          "title": "Yabuli Area Windy Webcams",
+          "type": "link",
+          "source_url": "https://www.windy.com/-Webcams/webcams?44.78,128.45,10"
+        }
+      ]
+    },
+    {
+      "id": "cn-changbaishan",
+      "name": "Changbaishan (Heaven Lake)",
+      "region": "Jilin",
+      "macro_region": "China Ski & Scenic Peaks",
+      "country": "China",
+      "category": ["ski", "hike"],
+      "lat": 42.0058,
+      "lng": 128.0575,
+      "elevation_m": 2691,
+      "timezone": "Asia/Shanghai",
+      "cams": [
+        {
+          "title": "Changbaishan Windy Webcams",
+          "type": "link",
+          "source_url": "https://www.windy.com/-Webcams/webcams?42.01,128.06,10"
+        }
+      ]
+    },
+    {
+      "id": "cn-beidahu",
+      "name": "Beidahu Ski Resort",
+      "region": "Jilin",
+      "macro_region": "China Ski & Scenic Peaks",
+      "country": "China",
+      "category": ["ski"],
+      "lat": 43.4436,
+      "lng": 126.6050,
+      "elevation_m": 1408,
+      "timezone": "Asia/Shanghai",
+      "cams": [
+        {
+          "title": "Beidahu Area Windy Webcams",
+          "type": "link",
+          "source_url": "https://www.windy.com/-Webcams/webcams?43.44,126.61,10"
+        }
+      ]
+    },
+    {
+      "id": "cn-keketuohai",
+      "name": "Keketuohai Ski Resort (Altay)",
+      "region": "Xinjiang",
+      "macro_region": "China Ski & Scenic Peaks",
+      "country": "China",
+      "category": ["ski"],
+      "lat": 47.2119,
+      "lng": 89.8408,
+      "elevation_m": 3100,
+      "timezone": "Asia/Urumqi",
+      "cams": [
+        {
+          "title": "Altay / Keketuohai Windy Cams",
+          "type": "link",
+          "source_url": "https://www.windy.com/-Webcams/webcams?47.21,89.84,10"
+        }
+      ]
+    },
+    {
+      "id": "cn-huangshan",
+      "name": "Mount Huangshan (Yellow Mountain)",
+      "region": "Anhui",
+      "macro_region": "China Ski & Scenic Peaks",
+      "country": "China",
+      "category": ["hike"],
+      "lat": 30.1306,
+      "lng": 118.1667,
+      "elevation_m": 1864,
+      "timezone": "Asia/Shanghai",
+      "cams": [
+        {
+          "title": "Huangshan Live Cam Portal",
+          "type": "link",
+          "source_url": "https://www.vision-environnement.com/en/live/huangshan"
+        }
+      ]
+    },
+    {
+      "id": "cn-zhangjiajie-tianmen",
+      "name": "Zhangjiajie (Tianmen Mountain)",
+      "region": "Hunan",
+      "macro_region": "China Ski & Scenic Peaks",
+      "country": "China",
+      "category": ["hike"],
+      "lat": 29.0511,
+      "lng": 110.4789,
+      "elevation_m": 1518,
+      "timezone": "Asia/Shanghai",
+      "cams": [
+        {
+          "title": "Zhangjiajie Windy Webcams",
+          "type": "link",
+          "source_url": "https://www.windy.com/-Webcams/webcams?29.05,110.48,10"
+        }
+      ]
+    },
+    {
+      "id": "cn-huashan",
+      "name": "Mount Hua (Huashan)",
+      "region": "Shaanxi",
+      "macro_region": "China Ski & Scenic Peaks",
+      "country": "China",
+      "category": ["hike"],
+      "lat": 34.4783,
+      "lng": 110.0833,
+      "elevation_m": 2154,
+      "timezone": "Asia/Shanghai",
+      "cams": [
+        {
+          "title": "Huashan Area Windy Webcams",
+          "type": "link",
+          "source_url": "https://www.windy.com/-Webcams/webcams?34.48,110.08,10"
+        }
+      ]
+    },
+    {
+      "id": "cn-jade-dragon",
+      "name": "Jade Dragon Snow Mountain (Yulong)",
+      "region": "Lijiang, Yunnan",
+      "macro_region": "China Ski & Scenic Peaks",
+      "country": "China",
+      "category": ["hike"],
+      "lat": 27.0992,
+      "lng": 100.1753,
+      "elevation_m": 4506,
+      "timezone": "Asia/Shanghai",
+      "cams": [
+        {
+          "title": "Lijiang / Yulong Windy Webcams",
+          "type": "link",
+          "source_url": "https://www.windy.com/-Webcams/webcams?27.10,100.18,10"
+        }
+      ]
+    },
+    {
+      "id": "cn-siguniang",
+      "name": "Mount Siguniang (Four Girls Mountain)",
+      "region": "Aba, Sichuan",
+      "macro_region": "China Ski & Scenic Peaks",
+      "country": "China",
+      "category": ["hike"],
+      "lat": 31.1061,
+      "lng": 102.9022,
+      "elevation_m": 5025,
+      "timezone": "Asia/Shanghai",
+      "cams": [
+        {
+          "title": "Sichuan Highlands Windy Webcams",
+          "type": "link",
+          "source_url": "https://www.windy.com/-Webcams/webcams?31.11,102.90,10"
+        }
+      ]
     }
   ]
 }
