@@ -3,31 +3,31 @@
 > Free, zero-cost interactive world map tracking 1921 mountain peaks and ski resorts across 64 countries, with 3517 live embedded webcams, 24-hour snowfall estimates, freezing levels, summit cloud cover, and client-side solar daylight indicators.
 
 ## Key Pages
-- [Interactive World Map](https://kunsergio117.github.io/peakview/): MapLibre GL JS map with Winter Snow mode and Hiking & Views mode.
-- [Global Mountain Directory](https://kunsergio117.github.io/peakview/directory/): Browse all tracked mountains and ski resorts by region.
-- [Live Conditions JSON](https://kunsergio117.github.io/peakview/data/mountains.json): Structured mountain telemetry and camera feeds.
-- [XML Sitemap](https://kunsergio117.github.io/peakview/sitemap.xml): Full index of all 1921 mountain pages and 19 regional reports.
+- [Interactive World Map](https://peakview.kunsergio117.workers.dev/): MapLibre GL JS map with Winter Snow mode and Hiking & Views mode.
+- [Global Mountain Directory](https://peakview.kunsergio117.workers.dev/directory/): Browse all tracked mountains and ski resorts by region.
+- [Live Conditions JSON](https://peakview.kunsergio117.workers.dev/data/mountains.json): Structured mountain telemetry and camera feeds.
+- [XML Sitemap](https://peakview.kunsergio117.workers.dev/sitemap.xml): Full index of all 1921 mountain pages and 19 regional reports.
 
 ## Mountain Regions
-- [European Alps](https://kunsergio117.github.io/peakview/region/european-alps/): 1020 mountain hubs
-- [North America](https://kunsergio117.github.io/peakview/region/north-america/): 261 mountain hubs
-- [Central & Eastern Europe & Global](https://kunsergio117.github.io/peakview/region/central-eastern-europe-global/): 205 mountain hubs
-- [Scandinavia & North Atlantic](https://kunsergio117.github.io/peakview/region/scandinavia-north-atlantic/): 128 mountain hubs
-- [Pyrenees & Iberia](https://kunsergio117.github.io/peakview/region/pyrenees-iberia/): 95 mountain hubs
-- [Japan & East Asia](https://kunsergio117.github.io/peakview/region/japan-east-asia/): 68 mountain hubs
-- [Oceania](https://kunsergio117.github.io/peakview/region/oceania/): 34 mountain hubs
-- [Andes & Latin America](https://kunsergio117.github.io/peakview/region/andes-latin-america/): 27 mountain hubs
-- [China Ski & Scenic Peaks](https://kunsergio117.github.io/peakview/region/china-ski-scenic-peaks/): 13 mountain hubs
-- [Himalayas & Central Asia](https://kunsergio117.github.io/peakview/region/himalayas-central-asia/): 10 mountain hubs
-- [North America Rockies](https://kunsergio117.github.io/peakview/region/north-america-rockies/): 9 mountain hubs
-- [Japanese Alps & Fuji](https://kunsergio117.github.io/peakview/region/japanese-alps-fuji/): 8 mountain hubs
-- [Cascades, Sierra & Northeast](https://kunsergio117.github.io/peakview/region/cascades-sierra-northeast/): 8 mountain hubs
-- [Swiss & French Alps](https://kunsergio117.github.io/peakview/region/swiss-french-alps/): 7 mountain hubs
-- [Dolomites & Austrian Alps](https://kunsergio117.github.io/peakview/region/dolomites-austrian-alps/): 7 mountain hubs
-- [Scandinavia & UK](https://kunsergio117.github.io/peakview/region/scandinavia-uk/): 7 mountain hubs
-- [New Zealand & Himalayas](https://kunsergio117.github.io/peakview/region/new-zealand-himalayas/): 6 mountain hubs
-- [Andes & Patagonia](https://kunsergio117.github.io/peakview/region/andes-patagonia/): 4 mountain hubs
-- [Caucasus & Middle East](https://kunsergio117.github.io/peakview/region/caucasus-middle-east/): 4 mountain hubs
+- [European Alps](https://peakview.kunsergio117.workers.dev/region/european-alps/): 1020 mountain hubs
+- [North America](https://peakview.kunsergio117.workers.dev/region/north-america/): 261 mountain hubs
+- [Central & Eastern Europe & Global](https://peakview.kunsergio117.workers.dev/region/central-eastern-europe-global/): 205 mountain hubs
+- [Scandinavia & North Atlantic](https://peakview.kunsergio117.workers.dev/region/scandinavia-north-atlantic/): 128 mountain hubs
+- [Pyrenees & Iberia](https://peakview.kunsergio117.workers.dev/region/pyrenees-iberia/): 95 mountain hubs
+- [Japan & East Asia](https://peakview.kunsergio117.workers.dev/region/japan-east-asia/): 68 mountain hubs
+- [Oceania](https://peakview.kunsergio117.workers.dev/region/oceania/): 34 mountain hubs
+- [Andes & Latin America](https://peakview.kunsergio117.workers.dev/region/andes-latin-america/): 27 mountain hubs
+- [China Ski & Scenic Peaks](https://peakview.kunsergio117.workers.dev/region/china-ski-scenic-peaks/): 13 mountain hubs
+- [Himalayas & Central Asia](https://peakview.kunsergio117.workers.dev/region/himalayas-central-asia/): 10 mountain hubs
+- [North America Rockies](https://peakview.kunsergio117.workers.dev/region/north-america-rockies/): 9 mountain hubs
+- [Japanese Alps & Fuji](https://peakview.kunsergio117.workers.dev/region/japanese-alps-fuji/): 8 mountain hubs
+- [Cascades, Sierra & Northeast](https://peakview.kunsergio117.workers.dev/region/cascades-sierra-northeast/): 8 mountain hubs
+- [Swiss & French Alps](https://peakview.kunsergio117.workers.dev/region/swiss-french-alps/): 7 mountain hubs
+- [Dolomites & Austrian Alps](https://peakview.kunsergio117.workers.dev/region/dolomites-austrian-alps/): 7 mountain hubs
+- [Scandinavia & UK](https://peakview.kunsergio117.workers.dev/region/scandinavia-uk/): 7 mountain hubs
+- [New Zealand & Himalayas](https://peakview.kunsergio117.workers.dev/region/new-zealand-himalayas/): 6 mountain hubs
+- [Andes & Patagonia](https://peakview.kunsergio117.workers.dev/region/andes-patagonia/): 4 mountain hubs
+- [Caucasus & Middle East](https://peakview.kunsergio117.workers.dev/region/caucasus-middle-east/): 4 mountain hubs
 
 ## Data Sources & Attribution
 - Weather forecasts: MET Norway Locationforecast 2.0 (CC BY 4.0)
