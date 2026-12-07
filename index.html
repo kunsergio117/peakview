@@ -6,7 +6,7 @@
   <title>PeakView — Global Mountain Live Cam &amp; Conditions Map</title>
   <meta name="description" content="Free interactive global map of mountain live webcams, 24h snowfall, freezing levels, summit cloud cover, and daylight status for skiers and hikers.">
   <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" crossorigin="anonymous">
-  <link rel="stylesheet" href="./styles.css?v=7">
+  <link rel="stylesheet" href="./styles.css?v=8">
 </head>
 <body class="map-body">
   <div id="app">
@@ -36,24 +36,25 @@
 
         <div class="topbar-actions">
           <button type="button" class="chip-btn" id="btn-world-view" title="Zoom back out to full world map">
-            World View
+            World
           </button>
           <button type="button" class="chip-btn" id="btn-basemap" title="Switch between Vector Liberty and OpenTopoMap Terrain">
-            Topo Map
+            Topo
           </button>
-          <a class="chip-btn link-btn" href="./directory/index.html">Directory</a>
+          <a class="chip-btn link-btn" href="./directory/index.html">List</a>
         </div>
       </div>
     </header>
 
     <div class="workspace">
+      <div class="sidebar-backdrop hidden" id="sidebar-backdrop"></div>
       <aside class="sidebar-panel" id="sidebar-panel" aria-label="Country and region resort explorer">
         <div class="sidebar-controls">
           <div class="sidebar-head-row">
             <h2>Explore Regions &amp; Resorts</h2>
             <div class="sidebar-head-actions">
               <span class="count-pill" id="visible-count">0 peaks</span>
-              <button type="button" class="icon-btn" id="btn-toggle-sidebar" title="Collapse panel">&lsaquo;</button>
+              <button type="button" class="icon-btn" id="btn-toggle-sidebar" title="Close panel">&lsaquo;</button>
             </div>
           </div>
 
@@ -92,8 +93,8 @@
       <main class="map-stage">
         <div id="map" role="application" aria-label="Interactive global mountain conditions map"></div>
 
-        <button type="button" class="expand-sidebar-btn hidden" id="btn-expand-sidebar" title="Browse countries, regions, and resorts">
-          &#9776; Regions &amp; Resorts
+        <button type="button" class="expand-sidebar-btn hidden" id="btn-expand-sidebar" title="Search or browse countries and regions">
+          &#128269; Search &amp; Regions
         </button>
 
         <div class="map-legend" id="map-legend"></div>
@@ -104,14 +105,20 @@
         </div>
       </main>
 
-      <aside class="detail-drawer hidden" id="detail-drawer" aria-live="polite">
+      <aside class="detail-drawer hidden sheet-half" id="detail-drawer" aria-live="polite">
+        <div class="drawer-handle" id="drawer-handle" title="Drag up/down or tap to minimize">
+          <span class="drawer-handle-pill"></span>
+        </div>
         <div class="drawer-header">
-          <div>
+          <div class="drawer-title-wrap">
             <div class="pill-row" id="drawer-badges"></div>
             <h2 id="drawer-title">Mountain Name</h2>
             <p class="muted" id="drawer-subtitle">Region, Country</p>
           </div>
-          <button type="button" class="icon-btn" id="btn-close-drawer" aria-label="Close mountain details">&times;</button>
+          <div class="drawer-header-actions">
+            <button type="button" class="icon-btn mobile-only-btn" id="btn-sheet-toggle" aria-label="Minimize or expand panel" title="Minimize / Expand">&#9662;</button>
+            <button type="button" class="icon-btn" id="btn-close-drawer" aria-label="Close mountain details">&times;</button>
+          </div>
         </div>
 
         <div class="drawer-scroll" id="drawer-content"></div>
@@ -124,6 +131,6 @@
   </div>
 
   <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js" crossorigin="anonymous"></script>
-  <script src="./app.js?v=7"></script>
+  <script src="./app.js?v=8"></script>
 </body>
 </html>
