@@ -213,8 +213,7 @@ a:hover {
   white-space: nowrap;
 }
 
-.search-wrap input,
-#area-select {
+.search-wrap input {
   width: 100%;
   background: var(--bg);
   color: var(--text);

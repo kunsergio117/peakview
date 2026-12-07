@@ -6,7 +6,7 @@
   <title>PeakView — Global Mountain Live Cam &amp; Conditions Map</title>
   <meta name="description" content="Free interactive global map of mountain live webcams, 24h snowfall, freezing levels, summit cloud cover, and daylight status for skiers and hikers.">
   <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" crossorigin="anonymous">
-  <link rel="stylesheet" href="./styles.css?v=5">
+  <link rel="stylesheet" href="./styles.css?v=6">
 </head>
 <body class="map-body">
   <div id="app">
@@ -61,16 +61,10 @@
             <input
               type="search"
               id="search-input"
-              placeholder="Search country, region, or resort..."
+              placeholder="Search country, region, or resort (auto-pans map)..."
               autocomplete="off"
               aria-label="Search country, region, or resort"
             >
-          </div>
-
-          <div class="area-select-row">
-            <select id="area-select" aria-label="Select country or region">
-              <option value="">All Countries &amp; Regions (World)</option>
-            </select>
           </div>
 
           <div class="filter-chips" role="group" aria-label="Quick condition filters">
@@ -130,6 +124,6 @@
   </div>
 
   <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js" crossorigin="anonymous"></script>
-  <script src="./app.js?v=5"></script>
+  <script src="./app.js?v=6"></script>
 </body>
 </html>

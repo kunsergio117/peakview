@@ -201,22 +201,28 @@ function updateAreaBreadcrumb() {
   }
 }
 
+function panToLocations(locs) {
+  if (!state.map || !locs.length) return;
+  if (locs.length === 1) {
+    state.map.flyTo({ center: [locs[0].lng, locs[0].lat], zoom: 9, duration: 750, essential: true });
+    return;
+  }
+  const bounds = new maplibregl.LngLatBounds();
+  locs.forEach((loc) => bounds.extend([loc.lng, loc.lat]));
+  state.map.fitBounds(bounds, { padding: 80, maxZoom: 7.5, duration: 800 });
+}
+
 function selectArea(type, value, panMap = true) {
   state.areaType = type;
   state.areaValue = value;
-
-  const select = document.getElementById("area-select");
-  select.value = type && value ? `${type}:${value}` : "";
 
   applyFilters();
 
   if (panMap && state.map) {
     if (!type || !value) {
       state.map.flyTo({ center: [12, 28], zoom: 1.6, essential: true });
-    } else if (state.filtered.length > 0) {
-      const bounds = new maplibregl.LngLatBounds();
-      state.filtered.forEach((loc) => bounds.extend([loc.lng, loc.lat]));
-      state.map.fitBounds(bounds, { padding: 80, maxZoom: 7.5, duration: 900 });
+    } else {
+      panToLocations(state.filtered);
     }
   }
 }
@@ -630,36 +636,9 @@ function initMap() {
   state.map = map;
 }
 
-function populateAreaDropdown() {
-  const select = document.getElementById("area-select");
-  const countries = [...new Set(state.locations.map((l) => l.country))].sort();
-  const regions = [...new Set(state.locations.map((l) => l.macro_region))].sort();
-
-  const regionGroup = document.createElement("optgroup");
-  regionGroup.label = "Mountain Regions";
-  regions.forEach((r) => {
-    const count = state.locations.filter((l) => l.macro_region === r).length;
-    const opt = document.createElement("option");
-    opt.value = `region:${r}`;
-    opt.textContent = `${r} (${count})`;
-    regionGroup.appendChild(opt);
-  });
-
-  const countryGroup = document.createElement("optgroup");
-  countryGroup.label = "Countries";
-  countries.forEach((c) => {
-    const count = state.locations.filter((l) => l.country === c).length;
-    const opt = document.createElement("option");
-    opt.value = `country:${c}`;
-    opt.textContent = `${c} (${count})`;
-    countryGroup.appendChild(opt);
-  });
-
-  select.appendChild(regionGroup);
-  select.appendChild(countryGroup);
-}
-
 function wireEvents() {
+  let searchPanTimer = null;
+
   document.getElementById("btn-mode-winter").addEventListener("click", () => {
     state.mode = "winter";
     document.getElementById("btn-mode-winter").classList.add("active");
@@ -677,6 +656,8 @@ function wireEvents() {
   });
 
   document.getElementById("btn-world-view").addEventListener("click", () => {
+    document.getElementById("search-input").value = "";
+    state.search = "";
     selectArea("", "", true);
   });
 
@@ -690,25 +671,34 @@ function wireEvents() {
   document.getElementById("search-input").addEventListener("input", (e) => {
     state.search = e.target.value;
     applyFilters();
+
+    clearTimeout(searchPanTimer);
+    const trimmed = state.search.trim();
+    if (!trimmed && !state.areaType) {
+      state.map?.flyTo({ center: [12, 28], zoom: 1.6, essential: true });
+      return;
+    }
+    if (trimmed.length >= 2 && state.filtered.length > 0 && state.filtered.length < state.locations.length * 0.7) {
+      searchPanTimer = setTimeout(() => {
+        panToLocations(state.filtered);
+      }, 320);
+    }
   });
 
   document.getElementById("search-input").addEventListener("keydown", (e) => {
     if (e.key === "Enter" && state.filtered.length > 0) {
-      selectPeak(state.filtered[0].id, true);
+      clearTimeout(searchPanTimer);
+      if (state.filtered.length === 1) {
+        selectPeak(state.filtered[0].id, true);
+      } else {
+        panToLocations(state.filtered);
+      }
     }
-  });
-
-  document.getElementById("area-select").addEventListener("change", (e) => {
-    const val = e.target.value;
-    if (!val) {
-      selectArea("", "", true);
-      return;
-    }
-    const idx = val.indexOf(":");
-    selectArea(val.slice(0, idx), val.slice(idx + 1), true);
   });
 
   document.getElementById("btn-back-areas").addEventListener("click", () => {
+    document.getElementById("search-input").value = "";
+    state.search = "";
     selectArea("", "", true);
   });
 
@@ -763,8 +753,6 @@ async function bootstrap() {
       document.getElementById("data-updated").textContent =
         `Updated ${new Date(data.generated_at).toLocaleString()}`;
     }
-
-    populateAreaDropdown();
 
     const params = new URLSearchParams(window.location.search);
     const modeParam = params.get("mode");
