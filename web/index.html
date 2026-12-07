@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PeakView — Global Mountain Live Cam &amp; Conditions Map</title>
+  <meta name="description" content="Free interactive global map of mountain live webcams, 24h snowfall, freezing levels, summit cloud cover, and daylight status for skiers and hikers.">
+  <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" crossorigin="anonymous">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body class="map-body">
+  <div id="app">
+    <header class="topbar">
+      <div class="topbar-row">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true">&#9968;</span>
+          <div>
+            <h1>PeakView</h1>
+            <p class="brand-sub" id="data-updated">Loading live summit conditions...</p>
+          </div>
+        </div>
+
+        <div class="mode-switch" role="group" aria-label="Map display mode">
+          <button type="button" class="mode-btn active" data-mode="winter" id="btn-mode-winter">
+            &#10052; Winter Snow
+          </button>
+          <button type="button" class="mode-btn" data-mode="hike" id="btn-mode-hike">
+            &#9728; Hiking &amp; Views
+          </button>
+        </div>
+
+        <div class="topbar-actions">
+          <button type="button" class="chip-btn" id="btn-basemap" title="Switch between Vector Liberty and OpenTopoMap Terrain">
+            Topo Map
+          </button>
+          <a class="chip-btn link-btn" href="./directory/index.html">Directory</a>
+        </div>
+      </div>
+
+      <div class="filter-row">
+        <div class="search-wrap">
+          <input
+            type="search"
+            id="search-input"
+            placeholder="Search peak, resort, or country (e.g. Hakuba, Zermatt)..."
+            autocomplete="off"
+            aria-label="Search mountains"
+          >
+        </div>
+
+        <select id="region-select" aria-label="Jump to mountain region">
+          <option value="">All Regions (World)</option>
+        </select>
+
+        <div class="filter-chips" role="group" aria-label="Quick filters">
+          <button type="button" class="filter-chip" data-filter="embed">Live Embed</button>
+          <button type="button" class="filter-chip" data-filter="clear">Clear Views</button>
+          <button type="button" class="filter-chip" data-filter="snow">Fresh Snow</button>
+          <button type="button" class="filter-chip" data-filter="ski">Ski</button>
+          <button type="button" class="filter-chip" data-filter="hike">Hike</button>
+        </div>
+
+        <span class="count-pill" id="visible-count">0 peaks</span>
+      </div>
+    </header>
+
+    <div class="workspace">
+      <aside class="sidebar-panel" id="sidebar-panel" aria-label="Peak list and sponsor slot">
+        <div class="sidebar-head">
+          <h2>Visible Peaks</h2>
+          <button type="button" class="icon-btn" id="btn-toggle-sidebar" title="Collapse sidebar">&lsaquo;</button>
+        </div>
+        <div class="peak-list" id="peak-list"></div>
+
+        <!-- Policy-compliant ad container outside the interactive map canvas -->
+        <div class="ad-slot ad-slot-sidebar" id="ad-sidebar">
+          <span>Sponsor / Ad Slot (300&times;100) &middot; Outside map canvas</span>
+        </div>
+      </aside>
+
+      <main class="map-stage">
+        <div id="map" role="application" aria-label="Interactive global mountain conditions map"></div>
+
+        <button type="button" class="expand-sidebar-btn hidden" id="btn-expand-sidebar" title="Show peak list">
+          &#9776; Peaks
+        </button>
+
+        <div class="map-legend" id="map-legend"></div>
+
+        <div class="attribution-bar">
+          Weather: <a href="https://api.met.no/" target="_blank" rel="noopener">MET Norway</a> (CC BY 4.0) &middot;
+          Map: <a href="https://openfreemap.org/" target="_blank" rel="noopener">OpenFreeMap</a> / OSM
+        </div>
+      </main>
+
+      <aside class="detail-drawer hidden" id="detail-drawer" aria-live="polite">
+        <div class="drawer-header">
+          <div>
+            <div class="pill-row" id="drawer-badges"></div>
+            <h2 id="drawer-title">Mountain Name</h2>
+            <p class="muted" id="drawer-subtitle">Region, Country</p>
+          </div>
+          <button type="button" class="icon-btn" id="btn-close-drawer" aria-label="Close mountain details">&times;</button>
+        </div>
+
+        <div class="drawer-scroll" id="drawer-content"></div>
+      </aside>
+    </div>
+
+    <div class="ad-slot ad-slot-mobile" id="ad-mobile">
+      <span>Mobile Banner Slot (320&times;50) &middot; Outside map canvas</span>
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js" crossorigin="anonymous"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

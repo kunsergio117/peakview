@@ -1,0 +1,1070 @@
+{
+  "locations": [
+    {
+      "id": "jp-hakuba-happo",
+      "name": "Hakuba Happo-One",
+      "region": "Nagano, Japan",
+      "macro_region": "Japanese Alps & Fuji",
+      "country": "Japan",
+      "category": ["ski", "hike"],
+      "lat": 36.7024,
+      "lng": 137.8364,
+      "elevation_m": 1831,
+      "timezone": "Asia/Tokyo",
+      "cams": [
+        {
+          "title": "Happo-One Resort Webcams",
+          "type": "link",
+          "source_url": "https://www.happo-one.jp/en/gelande/livecamera/"
+        }
+      ]
+    },
+    {
+      "id": "jp-mt-fuji",
+      "name": "Mount Fuji (Kawaguchiko View)",
+      "region": "Yamanashi, Japan",
+      "macro_region": "Japanese Alps & Fuji",
+      "country": "Japan",
+      "category": ["hike"],
+      "lat": 35.3606,
+      "lng": 138.7274,
+      "elevation_m": 3776,
+      "timezone": "Asia/Tokyo",
+      "cams": [
+        {
+          "title": "Mount Fuji Live Camera (FujigokoTV)",
+          "type": "youtube",
+          "youtube_live_url": "https://www.youtube.com/@fujigokotv/live",
+          "embed_url": "https://www.youtube-nocookie.com/embed/PxzwnWh1dKk",
+          "source_url": "https://www.youtube.com/@fujigokotv/live"
+        }
+      ]
+    },
+    {
+      "id": "jp-niseko-united",
+      "name": "Niseko Grand Hirafu (Mt. Annupuri)",
+      "region": "Hokkaido, Japan",
+      "macro_region": "Japanese Alps & Fuji",
+      "country": "Japan",
+      "category": ["ski", "hike"],
+      "lat": 42.8629,
+      "lng": 140.6994,
+      "elevation_m": 1308,
+      "timezone": "Asia/Tokyo",
+      "cams": [
+        {
+          "title": "Niseko United Live Cams",
+          "type": "link",
+          "source_url": "https://www.niseko.ne.jp/en/livecamera/"
+        }
+      ]
+    },
+    {
+      "id": "jp-nozawa-onsen",
+      "name": "Nozawa Onsen (Mt. Kenashi)",
+      "region": "Nagano, Japan",
+      "macro_region": "Japanese Alps & Fuji",
+      "country": "Japan",
+      "category": ["ski", "hike"],
+      "lat": 36.9219,
+      "lng": 138.4586,
+      "elevation_m": 1650,
+      "timezone": "Asia/Tokyo",
+      "cams": [
+        {
+          "title": "Nozawa Onsen Live Cameras",
+          "type": "link",
+          "source_url": "https://nozawaski.com/en/livecam/"
+        }
+      ]
+    },
+    {
+      "id": "jp-shiga-kogen",
+      "name": "Shiga Kogen (Yokoteyama)",
+      "region": "Nagano, Japan",
+      "macro_region": "Japanese Alps & Fuji",
+      "country": "Japan",
+      "category": ["ski", "hike"],
+      "lat": 36.6667,
+      "lng": 138.5236,
+      "elevation_m": 2307,
+      "timezone": "Asia/Tokyo",
+      "cams": [
+        {
+          "title": "Shiga Kogen Live Cams",
+          "type": "link",
+          "source_url": "https://shigakogen-ski.or.jp/english/livecamera/"
+        }
+      ]
+    },
+    {
+      "id": "jp-kamikochi",
+      "name": "Kamikochi (Mt. Hotakadake)",
+      "region": "Nagano, Japan",
+      "macro_region": "Japanese Alps & Fuji",
+      "country": "Japan",
+      "category": ["hike"],
+      "lat": 36.2481,
+      "lng": 137.6378,
+      "elevation_m": 1500,
+      "timezone": "Asia/Tokyo",
+      "cams": [
+        {
+          "title": "Kamikochi Kappa Bridge Live Cam",
+          "type": "link",
+          "source_url": "https://www.kamikochi.org/plan/weather"
+        }
+      ]
+    },
+    {
+      "id": "jp-tateyama-murodo",
+      "name": "Tateyama Murodo (Snow Wall)",
+      "region": "Toyama, Japan",
+      "macro_region": "Japanese Alps & Fuji",
+      "country": "Japan",
+      "category": ["hike", "ski"],
+      "lat": 36.5775,
+      "lng": 137.5955,
+      "elevation_m": 2450,
+      "timezone": "Asia/Tokyo",
+      "cams": [
+        {
+          "title": "Tateyama Kurobe Alpine Route Cams",
+          "type": "link",
+          "source_url": "https://www.alpen-route.com/en/live_camera/"
+        }
+      ]
+    },
+    {
+      "id": "jp-furano",
+      "name": "Furano Ski Resort",
+      "region": "Hokkaido, Japan",
+      "macro_region": "Japanese Alps & Fuji",
+      "country": "Japan",
+      "category": ["ski"],
+      "lat": 43.3347,
+      "lng": 142.3458,
+      "elevation_m": 1074,
+      "timezone": "Asia/Tokyo",
+      "cams": [
+        {
+          "title": "Furano Mountain Conditions",
+          "type": "link",
+          "source_url": "https://www.princehotels.com/en/ski/furano/"
+        }
+      ]
+    },
+    {
+      "id": "ch-zermatt-matterhorn",
+      "name": "Zermatt (Matterhorn Glacier Paradise)",
+      "region": "Valais, Switzerland",
+      "macro_region": "Swiss & French Alps",
+      "country": "Switzerland",
+      "category": ["ski", "hike"],
+      "lat": 45.9383,
+      "lng": 7.7297,
+      "elevation_m": 3883,
+      "timezone": "Europe/Zurich",
+      "cams": [
+        {
+          "title": "Zermatt Matterhorn Official Webcams",
+          "type": "link",
+          "source_url": "https://www.zermatt.ch/en/Webcams"
+        }
+      ]
+    },
+    {
+      "id": "ch-jungfraujoch",
+      "name": "Jungfraujoch (Top of Europe)",
+      "region": "Bernese Oberland, Switzerland",
+      "macro_region": "Swiss & French Alps",
+      "country": "Switzerland",
+      "category": ["hike", "ski"],
+      "lat": 46.5475,
+      "lng": 7.9851,
+      "elevation_m": 3463,
+      "timezone": "Europe/Zurich",
+      "cams": [
+        {
+          "title": "Jungfrau Live Panorama Cams",
+          "type": "link",
+          "source_url": "https://www.jungfrau.ch/en-gb/live/webcams/"
+        }
+      ]
+    },
+    {
+      "id": "ch-verbier",
+      "name": "Verbier (Mont Fort)",
+      "region": "Valais, Switzerland",
+      "macro_region": "Swiss & French Alps",
+      "country": "Switzerland",
+      "category": ["ski", "hike"],
+      "lat": 46.0803,
+      "lng": 7.3197,
+      "elevation_m": 3330,
+      "timezone": "Europe/Zurich",
+      "cams": [
+        {
+          "title": "Verbier 4 Valleys Webcams",
+          "type": "link",
+          "source_url": "https://www.verbier.ch/winter/prepare/webcams/"
+        }
+      ]
+    },
+    {
+      "id": "ch-st-moritz",
+      "name": "St. Moritz (Corviglia)",
+      "region": "Graubunden, Switzerland",
+      "macro_region": "Swiss & French Alps",
+      "country": "Switzerland",
+      "category": ["ski", "hike"],
+      "lat": 46.5067,
+      "lng": 9.8111,
+      "elevation_m": 2486,
+      "timezone": "Europe/Zurich",
+      "cams": [
+        {
+          "title": "Engadin St. Moritz Live Cams",
+          "type": "link",
+          "source_url": "https://www.engadin.ch/en/webcams/"
+        }
+      ]
+    },
+    {
+      "id": "fr-chamonix-midi",
+      "name": "Chamonix (Aiguille du Midi)",
+      "region": "Haute-Savoie, France",
+      "macro_region": "Swiss & French Alps",
+      "country": "France",
+      "category": ["ski", "hike"],
+      "lat": 45.8787,
+      "lng": 6.8875,
+      "elevation_m": 3842,
+      "timezone": "Europe/Paris",
+      "cams": [
+        {
+          "title": "Chamonix Mont-Blanc Webcams",
+          "type": "link",
+          "source_url": "https://www.chamonix.com/webcams"
+        }
+      ]
+    },
+    {
+      "id": "fr-val-disere",
+      "name": "Val d'Isere (Bellevarde)",
+      "region": "Savoie, France",
+      "macro_region": "Swiss & French Alps",
+      "country": "France",
+      "category": ["ski", "hike"],
+      "lat": 45.4375,
+      "lng": 6.9614,
+      "elevation_m": 2827,
+      "timezone": "Europe/Paris",
+      "cams": [
+        {
+          "title": "Val d'Isere Live Webcams",
+          "type": "link",
+          "source_url": "https://www.valdisere.com/en/webcams/"
+        }
+      ]
+    },
+    {
+      "id": "fr-courchevel",
+      "name": "Courchevel (La Saulire)",
+      "region": "Savoie, France",
+      "macro_region": "Swiss & French Alps",
+      "country": "France",
+      "category": ["ski", "hike"],
+      "lat": 45.3944,
+      "lng": 6.6056,
+      "elevation_m": 2738,
+      "timezone": "Europe/Paris",
+      "cams": [
+        {
+          "title": "Courchevel Les 3 Vallees Cams",
+          "type": "link",
+          "source_url": "https://courchevel.com/en/webcams/"
+        }
+      ]
+    },
+    {
+      "id": "it-cortina",
+      "name": "Cortina d'Ampezzo (Tofana)",
+      "region": "Veneto Dolomites, Italy",
+      "macro_region": "Dolomites & Austrian Alps",
+      "country": "Italy",
+      "category": ["ski", "hike"],
+      "lat": 46.5405,
+      "lng": 12.1357,
+      "elevation_m": 2470,
+      "timezone": "Europe/Rome",
+      "cams": [
+        {
+          "title": "Cortina Dolomiti Webcams",
+          "type": "link",
+          "source_url": "https://www.dolomiti.org/en/cortina/webcam/"
+        }
+      ]
+    },
+    {
+      "id": "it-seceda",
+      "name": "Seceda (Val Gardena)",
+      "region": "South Tyrol Dolomites, Italy",
+      "macro_region": "Dolomites & Austrian Alps",
+      "country": "Italy",
+      "category": ["ski", "hike"],
+      "lat": 46.6001,
+      "lng": 11.7241,
+      "elevation_m": 2518,
+      "timezone": "Europe/Rome",
+      "cams": [
+        {
+          "title": "Val Gardena & Seceda Webcams",
+          "type": "link",
+          "source_url": "https://www.valgardena.it/en/webcams/"
+        }
+      ]
+    },
+    {
+      "id": "it-tre-cime",
+      "name": "Tre Cime di Lavaredo",
+      "region": "Dolomites, Italy",
+      "macro_region": "Dolomites & Austrian Alps",
+      "country": "Italy",
+      "category": ["hike"],
+      "lat": 46.6187,
+      "lng": 12.3022,
+      "elevation_m": 2405,
+      "timezone": "Europe/Rome",
+      "cams": [
+        {
+          "title": "Tre Cime Dolomites Live Cams",
+          "type": "link",
+          "source_url": "https://www.tre-cime.info/en/three-peaks/live/webcams.html"
+        }
+      ]
+    },
+    {
+      "id": "at-st-anton",
+      "name": "St. Anton am Arlberg (Valluga)",
+      "region": "Tyrol, Austria",
+      "macro_region": "Dolomites & Austrian Alps",
+      "country": "Austria",
+      "category": ["ski", "hike"],
+      "lat": 47.1578,
+      "lng": 10.2131,
+      "elevation_m": 2811,
+      "timezone": "Europe/Vienna",
+      "cams": [
+        {
+          "title": "Ski Arlberg Live Webcams",
+          "type": "link",
+          "source_url": "https://www.stantonamarlberg.com/en/live/webcams"
+        }
+      ]
+    },
+    {
+      "id": "at-innsbruck-nordkette",
+      "name": "Innsbruck (Nordkette Hafelekar)",
+      "region": "Tyrol, Austria",
+      "macro_region": "Dolomites & Austrian Alps",
+      "country": "Austria",
+      "category": ["ski", "hike"],
+      "lat": 47.3125,
+      "lng": 11.3853,
+      "elevation_m": 2256,
+      "timezone": "Europe/Vienna",
+      "cams": [
+        {
+          "title": "Nordkette Innsbruck Live Cams",
+          "type": "link",
+          "source_url": "https://nordkette.com/en/webcams.html"
+        }
+      ]
+    },
+    {
+      "id": "at-kitzbuhel",
+      "name": "Kitzbuhel (Hahnenkamm)",
+      "region": "Tyrol, Austria",
+      "macro_region": "Dolomites & Austrian Alps",
+      "country": "Austria",
+      "category": ["ski", "hike"],
+      "lat": 47.4239,
+      "lng": 12.3694,
+      "elevation_m": 1712,
+      "timezone": "Europe/Vienna",
+      "cams": [
+        {
+          "title": "KitzSki Live Panorama Webcams",
+          "type": "link",
+          "source_url": "https://www.kitzski.at/en/live/webcams.html"
+        }
+      ]
+    },
+    {
+      "id": "at-solden",
+      "name": "Solden (Rettenbach Glacier)",
+      "region": "Otztal, Austria",
+      "macro_region": "Dolomites & Austrian Alps",
+      "country": "Austria",
+      "category": ["ski", "hike"],
+      "lat": 46.9258,
+      "lng": 10.9428,
+      "elevation_m": 3048,
+      "timezone": "Europe/Vienna",
+      "cams": [
+        {
+          "title": "Solden Glacier Webcams",
+          "type": "link",
+          "source_url": "https://www.soelden.com/en/live-information/webcams.html"
+        }
+      ]
+    },
+    {
+      "id": "ca-banff-sunshine",
+      "name": "Banff Sunshine Village",
+      "region": "Alberta, Canada",
+      "macro_region": "North America Rockies",
+      "country": "Canada",
+      "category": ["ski", "hike"],
+      "lat": 51.0789,
+      "lng": -115.7819,
+      "elevation_m": 2730,
+      "timezone": "America/Edmonton",
+      "cams": [
+        {
+          "title": "Banff Sunshine Mountain Cams",
+          "type": "link",
+          "source_url": "https://www.skibanff.com/conditions"
+        }
+      ]
+    },
+    {
+      "id": "ca-lake-louise",
+      "name": "Lake Louise Ski Resort",
+      "region": "Alberta, Canada",
+      "macro_region": "North America Rockies",
+      "country": "Canada",
+      "category": ["ski", "hike"],
+      "lat": 51.4419,
+      "lng": -116.1628,
+      "elevation_m": 2637,
+      "timezone": "America/Edmonton",
+      "cams": [
+        {
+          "title": "Lake Louise Mountain Webcams",
+          "type": "link",
+          "source_url": "https://www.skilouise.com/conditions/mountain-cams/"
+        }
+      ]
+    },
+    {
+      "id": "ca-revelstoke",
+      "name": "Revelstoke Mountain Resort",
+      "region": "British Columbia, Canada",
+      "macro_region": "North America Rockies",
+      "country": "Canada",
+      "category": ["ski", "hike"],
+      "lat": 50.9589,
+      "lng": -118.1636,
+      "elevation_m": 2225,
+      "timezone": "America/Vancouver",
+      "cams": [
+        {
+          "title": "Revelstoke Live Webcams",
+          "type": "link",
+          "source_url": "https://www.revelstokemountainresort.com/mountain/conditions/webcams/"
+        }
+      ]
+    },
+    {
+      "id": "us-jackson-hole",
+      "name": "Jackson Hole (Rendezvous Mountain)",
+      "region": "Wyoming, USA",
+      "macro_region": "North America Rockies",
+      "country": "United States",
+      "category": ["ski", "hike"],
+      "lat": 43.5978,
+      "lng": -110.8711,
+      "elevation_m": 3185,
+      "timezone": "America/Denver",
+      "cams": [
+        {
+          "title": "Jackson Hole Mountain Webcams",
+          "type": "link",
+          "source_url": "https://www.jacksonhole.com/webcams"
+        }
+      ]
+    },
+    {
+      "id": "us-big-sky",
+      "name": "Big Sky Resort (Lone Peak)",
+      "region": "Montana, USA",
+      "macro_region": "North America Rockies",
+      "country": "United States",
+      "category": ["ski", "hike"],
+      "lat": 45.2801,
+      "lng": -111.4508,
+      "elevation_m": 3403,
+      "timezone": "America/Denver",
+      "cams": [
+        {
+          "title": "Big Sky Live Mountain Cams",
+          "type": "link",
+          "source_url": "https://bigskyresort.com/webcams"
+        }
+      ]
+    },
+    {
+      "id": "us-breckenridge",
+      "name": "Breckenridge (Peak 8)",
+      "region": "Colorado, USA",
+      "macro_region": "North America Rockies",
+      "country": "United States",
+      "category": ["ski", "hike"],
+      "lat": 39.4808,
+      "lng": -106.0919,
+      "elevation_m": 3962,
+      "timezone": "America/Denver",
+      "cams": [
+        {
+          "title": "Breckenridge Terrain & Cams",
+          "type": "link",
+          "source_url": "https://www.breckenridge.com/the-mountain/mountain-conditions/mountain-cams.aspx"
+        }
+      ]
+    },
+    {
+      "id": "us-aspen-snowmass",
+      "name": "Aspen Snowmass (Highlands Bowl)",
+      "region": "Colorado, USA",
+      "macro_region": "North America Rockies",
+      "country": "United States",
+      "category": ["ski", "hike"],
+      "lat": 39.1803,
+      "lng": -106.8714,
+      "elevation_m": 3777,
+      "timezone": "America/Denver",
+      "cams": [
+        {
+          "title": "Aspen Snowmass Live Cams",
+          "type": "link",
+          "source_url": "https://www.aspensnowmass.com/our-mountains/mountain-cams"
+        }
+      ]
+    },
+    {
+      "id": "us-telluride",
+      "name": "Telluride Ski Resort",
+      "region": "Colorado, USA",
+      "macro_region": "North America Rockies",
+      "country": "United States",
+      "category": ["ski", "hike"],
+      "lat": 37.9169,
+      "lng": -107.8375,
+      "elevation_m": 3831,
+      "timezone": "America/Denver",
+      "cams": [
+        {
+          "title": "Telluride Live Webcams",
+          "type": "link",
+          "source_url": "https://tellurideskiresort.com/webcams/"
+        }
+      ]
+    },
+    {
+      "id": "us-park-city",
+      "name": "Park City (Jupiter Peak)",
+      "region": "Utah, USA",
+      "macro_region": "North America Rockies",
+      "country": "United States",
+      "category": ["ski", "hike"],
+      "lat": 40.6258,
+      "lng": -111.5472,
+      "elevation_m": 3049,
+      "timezone": "America/Denver",
+      "cams": [
+        {
+          "title": "Park City Mountain Cams",
+          "type": "link",
+          "source_url": "https://www.parkcitymountain.com/the-mountain/mountain-conditions/mountain-cams.aspx"
+        }
+      ]
+    },
+    {
+      "id": "ca-whistler-blackcomb",
+      "name": "Whistler Blackcomb (Peak)",
+      "region": "British Columbia, Canada",
+      "macro_region": "Cascades, Sierra & Northeast",
+      "country": "Canada",
+      "category": ["ski", "hike"],
+      "lat": 50.0604,
+      "lng": -122.9569,
+      "elevation_m": 2182,
+      "timezone": "America/Vancouver",
+      "cams": [
+        {
+          "title": "Whistler Blackcomb Live Cams",
+          "type": "link",
+          "source_url": "https://www.whistlerblackcomb.com/the-mountain/mountain-conditions/mountain-cams.aspx"
+        }
+      ]
+    },
+    {
+      "id": "us-mt-rainier",
+      "name": "Mount Rainier (Paradise)",
+      "region": "Washington, USA",
+      "macro_region": "Cascades, Sierra & Northeast",
+      "country": "United States",
+      "category": ["hike"],
+      "lat": 46.7865,
+      "lng": -121.7353,
+      "elevation_m": 1646,
+      "timezone": "America/Los_Angeles",
+      "cams": [
+        {
+          "title": "NPS Mount Rainier Webcams",
+          "type": "link",
+          "source_url": "https://www.nps.gov/mora/learn/photosmultimedia/webcams.htm"
+        }
+      ]
+    },
+    {
+      "id": "us-mt-hood",
+      "name": "Mount Hood (Timberline)",
+      "region": "Oregon, USA",
+      "macro_region": "Cascades, Sierra & Northeast",
+      "country": "United States",
+      "category": ["ski", "hike"],
+      "lat": 45.3311,
+      "lng": -121.7114,
+      "elevation_m": 2603,
+      "timezone": "America/Los_Angeles",
+      "cams": [
+        {
+          "title": "Timberline Lodge Live Webcams",
+          "type": "link",
+          "source_url": "https://www.timberlinelodge.com/conditions#webcams"
+        }
+      ]
+    },
+    {
+      "id": "us-mammoth",
+      "name": "Mammoth Mountain (Summit)",
+      "region": "California, USA",
+      "macro_region": "Cascades, Sierra & Northeast",
+      "country": "United States",
+      "category": ["ski", "hike"],
+      "lat": 37.6308,
+      "lng": -119.0326,
+      "elevation_m": 3369,
+      "timezone": "America/Los_Angeles",
+      "cams": [
+        {
+          "title": "Mammoth Mountain Live Cams",
+          "type": "link",
+          "source_url": "https://www.mammothmountain.com/on-the-mountain/mountain-cams"
+        }
+      ]
+    },
+    {
+      "id": "us-palisades-tahoe",
+      "name": "Palisades Tahoe (High Camp)",
+      "region": "California, USA",
+      "macro_region": "Cascades, Sierra & Northeast",
+      "country": "United States",
+      "category": ["ski", "hike"],
+      "lat": 39.1886,
+      "lng": -120.2428,
+      "elevation_m": 2500,
+      "timezone": "America/Los_Angeles",
+      "cams": [
+        {
+          "title": "Palisades Tahoe Live Cams",
+          "type": "link",
+          "source_url": "https://www.palisadestahoe.com/mountain-information/webcams"
+        }
+      ]
+    },
+    {
+      "id": "us-yosemite-half-dome",
+      "name": "Yosemite (Half Dome / Valley)",
+      "region": "California, USA",
+      "macro_region": "Cascades, Sierra & Northeast",
+      "country": "United States",
+      "category": ["hike"],
+      "lat": 37.7459,
+      "lng": -119.5332,
+      "elevation_m": 2694,
+      "timezone": "America/Los_Angeles",
+      "cams": [
+        {
+          "title": "Yosemite Conservancy Live Webcams",
+          "type": "link",
+          "source_url": "https://yosemite.org/webcams/half-dome/"
+        }
+      ]
+    },
+    {
+      "id": "us-mt-washington",
+      "name": "Mount Washington Observatory",
+      "region": "New Hampshire, USA",
+      "macro_region": "Cascades, Sierra & Northeast",
+      "country": "United States",
+      "category": ["hike"],
+      "lat": 44.2706,
+      "lng": -71.3033,
+      "elevation_m": 1917,
+      "timezone": "America/New_York",
+      "cams": [
+        {
+          "title": "Mount Washington Summit Webcams",
+          "type": "link",
+          "source_url": "https://mountwashington.org/weather/mount-washington-webcams/"
+        }
+      ]
+    },
+    {
+      "id": "us-stowe",
+      "name": "Stowe (Mount Mansfield)",
+      "region": "Vermont, USA",
+      "macro_region": "Cascades, Sierra & Northeast",
+      "country": "United States",
+      "category": ["ski", "hike"],
+      "lat": 44.5439,
+      "lng": -72.8142,
+      "elevation_m": 1339,
+      "timezone": "America/New_York",
+      "cams": [
+        {
+          "title": "Stowe Mountain Resort Cams",
+          "type": "link",
+          "source_url": "https://www.stowe.com/the-mountain/mountain-conditions/mountain-cams.aspx"
+        }
+      ]
+    },
+    {
+      "id": "se-are",
+      "name": "Are Ski Resort (Areskutan)",
+      "region": "Jamtland, Sweden",
+      "macro_region": "Scandinavia & UK",
+      "country": "Sweden",
+      "category": ["ski", "hike"],
+      "lat": 63.4308,
+      "lng": 13.0931,
+      "elevation_m": 1420,
+      "timezone": "Europe/Stockholm",
+      "cams": [
+        {
+          "title": "SkiStar Are Live Webcams",
+          "type": "link",
+          "source_url": "https://www.skistar.com/en/ski-destinations/are/weather-slopes/webcams/"
+        }
+      ]
+    },
+    {
+      "id": "se-riksgransen",
+      "name": "Riksgransen",
+      "region": "Lapland, Sweden",
+      "macro_region": "Scandinavia & UK",
+      "country": "Sweden",
+      "category": ["ski", "hike"],
+      "lat": 68.4264,
+      "lng": 18.1286,
+      "elevation_m": 909,
+      "timezone": "Europe/Stockholm",
+      "cams": [
+        {
+          "title": "Riksgransen Live Webcams",
+          "type": "link",
+          "source_url": "https://riksgransen.se/en/weather-webcams/"
+        }
+      ]
+    },
+    {
+      "id": "no-hemsedal",
+      "name": "Hemsedal Skisenter",
+      "region": "Buskerud, Norway",
+      "macro_region": "Scandinavia & UK",
+      "country": "Norway",
+      "category": ["ski", "hike"],
+      "lat": 60.8617,
+      "lng": 8.5069,
+      "elevation_m": 1450,
+      "timezone": "Europe/Oslo",
+      "cams": [
+        {
+          "title": "SkiStar Hemsedal Webcams",
+          "type": "link",
+          "source_url": "https://www.skistar.com/en/ski-destinations/hemsedal/weather-slopes/webcams/"
+        }
+      ]
+    },
+    {
+      "id": "no-narvik",
+      "name": "Narvikfjellet",
+      "region": "Nordland, Norway",
+      "macro_region": "Scandinavia & UK",
+      "country": "Norway",
+      "category": ["ski", "hike"],
+      "lat": 68.4319,
+      "lng": 17.4694,
+      "elevation_m": 1006,
+      "timezone": "Europe/Oslo",
+      "cams": [
+        {
+          "title": "Narvikfjellet Live Webcams",
+          "type": "link",
+          "source_url": "https://www.narvikfjellet.no/en/webcams"
+        }
+      ]
+    },
+    {
+      "id": "no-tromso-fjellheisen",
+      "name": "Tromso (Fjellheisen Storsteinen)",
+      "region": "Troms, Norway",
+      "macro_region": "Scandinavia & UK",
+      "country": "Norway",
+      "category": ["hike"],
+      "lat": 69.6394,
+      "lng": 18.9953,
+      "elevation_m": 421,
+      "timezone": "Europe/Oslo",
+      "cams": [
+        {
+          "title": "Fjellheisen Tromso Webcams",
+          "type": "link",
+          "source_url": "https://www.fjellheisen.no/en/weather-and-webcam"
+        }
+      ]
+    },
+    {
+      "id": "uk-ben-nevis",
+      "name": "Ben Nevis (Nevis Range)",
+      "region": "Scottish Highlands, UK",
+      "macro_region": "Scandinavia & UK",
+      "country": "United Kingdom",
+      "category": ["hike", "ski"],
+      "lat": 56.7969,
+      "lng": -5.0036,
+      "elevation_m": 1345,
+      "timezone": "Europe/London",
+      "cams": [
+        {
+          "title": "Nevis Range Gondola Webcams",
+          "type": "link",
+          "source_url": "https://www.nevisrange.co.uk/weather-and-webcams/"
+        }
+      ]
+    },
+    {
+      "id": "uk-yr-wyddfa",
+      "name": "Yr Wyddfa (Snowdon Summit)",
+      "region": "Wales, UK",
+      "macro_region": "Scandinavia & UK",
+      "country": "United Kingdom",
+      "category": ["hike"],
+      "lat": 53.0685,
+      "lng": -4.0762,
+      "elevation_m": 1085,
+      "timezone": "Europe/London",
+      "cams": [
+        {
+          "title": "Snowdonia Weather & Cams",
+          "type": "link",
+          "source_url": "https://www.eryri.gov.wales/visit/weather/"
+        }
+      ]
+    },
+    {
+      "id": "ar-cerro-catedral",
+      "name": "Cerro Catedral (Bariloche)",
+      "region": "Rio Negro, Argentina",
+      "macro_region": "Andes & Patagonia",
+      "country": "Argentina",
+      "category": ["ski", "hike"],
+      "lat": -41.1686,
+      "lng": -71.4481,
+      "elevation_m": 2100,
+      "timezone": "America/Argentina/Salta",
+      "cams": [
+        {
+          "title": "Catedral Alta Patagonia Cams",
+          "type": "link",
+          "source_url": "https://catedralaltapatagonia.com/webcams/"
+        }
+      ]
+    },
+    {
+      "id": "cl-valle-nevado",
+      "name": "Valle Nevado",
+      "region": "Andes Santiago, Chile",
+      "macro_region": "Andes & Patagonia",
+      "country": "Chile",
+      "category": ["ski"],
+      "lat": -33.3547,
+      "lng": -70.2492,
+      "elevation_m": 3670,
+      "timezone": "America/Santiago",
+      "cams": [
+        {
+          "title": "Valle Nevado Live Cams",
+          "type": "link",
+          "source_url": "https://vallenevado.com/en/mountain/cameras/"
+        }
+      ]
+    },
+    {
+      "id": "ar-fitz-roy",
+      "name": "Monte Fitz Roy (El Chalten)",
+      "region": "Santa Cruz, Argentina",
+      "macro_region": "Andes & Patagonia",
+      "country": "Argentina",
+      "category": ["hike"],
+      "lat": -49.2713,
+      "lng": -73.0432,
+      "elevation_m": 3405,
+      "timezone": "America/Argentina/Rio_Gallegos",
+      "cams": [
+        {
+          "title": "El Chalten & Fitz Roy Windy Cams",
+          "type": "link",
+          "source_url": "https://www.windy.com/-Webcams/webcams?-49.33,-72.89,11"
+        }
+      ]
+    },
+    {
+      "id": "cl-torres-del-paine",
+      "name": "Torres del Paine (Mirador Base)",
+      "region": "Magallanes, Chile",
+      "macro_region": "Andes & Patagonia",
+      "country": "Chile",
+      "category": ["hike"],
+      "lat": -50.9423,
+      "lng": -72.9502,
+      "elevation_m": 880,
+      "timezone": "America/Punta_Arenas",
+      "cams": [
+        {
+          "title": "Torres del Paine Windy Webcams",
+          "type": "link",
+          "source_url": "https://www.windy.com/-Webcams/webcams?-50.94,-72.95,10"
+        }
+      ]
+    },
+    {
+      "id": "nz-remarkables",
+      "name": "The Remarkables (Queenstown)",
+      "region": "Otago, New Zealand",
+      "macro_region": "New Zealand & Himalayas",
+      "country": "New Zealand",
+      "category": ["ski", "hike"],
+      "lat": -45.0542,
+      "lng": 168.8147,
+      "elevation_m": 1943,
+      "timezone": "Pacific/Auckland",
+      "cams": [
+        {
+          "title": "The Remarkables Live Cams",
+          "type": "link",
+          "source_url": "https://www.theremarkables.co.nz/weather-report/"
+        }
+      ]
+    },
+    {
+      "id": "nz-aoraki-mt-cook",
+      "name": "Aoraki / Mount Cook Village",
+      "region": "Canterbury, New Zealand",
+      "macro_region": "New Zealand & Himalayas",
+      "country": "New Zealand",
+      "category": ["hike"],
+      "lat": -43.7347,
+      "lng": 170.0961,
+      "elevation_m": 760,
+      "timezone": "Pacific/Auckland",
+      "cams": [
+        {
+          "title": "Aoraki / Mount Cook Live Cams",
+          "type": "link",
+          "source_url": "https://www.windy.com/-Webcams/webcams?-43.73,170.10,11"
+        }
+      ]
+    },
+    {
+      "id": "nz-whakapapa",
+      "name": "Whakapapa (Mt. Ruapehu)",
+      "region": "Manawatu-Wanganui, New Zealand",
+      "macro_region": "New Zealand & Himalayas",
+      "country": "New Zealand",
+      "category": ["ski", "hike"],
+      "lat": -39.2478,
+      "lng": 175.5572,
+      "elevation_m": 2300,
+      "timezone": "Pacific/Auckland",
+      "cams": [
+        {
+          "title": "Mt. Ruapehu Live Webcams",
+          "type": "link",
+          "source_url": "https://www.mtruapehu.com/whakapapa/report"
+        }
+      ]
+    },
+    {
+      "id": "au-thredbo",
+      "name": "Thredbo (Kosciuszko)",
+      "region": "New South Wales, Australia",
+      "macro_region": "New Zealand & Himalayas",
+      "country": "Australia",
+      "category": ["ski", "hike"],
+      "lat": -36.4942,
+      "lng": 148.2903,
+      "elevation_m": 2037,
+      "timezone": "Australia/Sydney",
+      "cams": [
+        {
+          "title": "Thredbo Live Mountain Cams",
+          "type": "link",
+          "source_url": "https://www.thredbo.com.au/weather/live-cams/"
+        }
+      ]
+    },
+    {
+      "id": "np-namche-everest",
+      "name": "Namche Bazaar (Everest View)",
+      "region": "Solukhumbu, Nepal",
+      "macro_region": "New Zealand & Himalayas",
+      "country": "Nepal",
+      "category": ["hike"],
+      "lat": 27.8069,
+      "lng": 86.7140,
+      "elevation_m": 3440,
+      "timezone": "Asia/Kathmandu",
+      "cams": [
+        {
+          "title": "Everest Region Windy Webcams",
+          "type": "link",
+          "source_url": "https://www.windy.com/-Webcams/webcams?27.81,86.71,10"
+        }
+      ]
+    },
+    {
+      "id": "in-gulmarg",
+      "name": "Gulmarg (Apharwat Peak)",
+      "region": "Jammu & Kashmir, India",
+      "macro_region": "New Zealand & Himalayas",
+      "country": "India",
+      "category": ["ski", "hike"],
+      "lat": 34.0319,
+      "lng": 74.3653,
+      "elevation_m": 3980,
+      "timezone": "Asia/Kolkata",
+      "cams": [
+        {
+          "title": "Gulmarg Windy Webcams",
+          "type": "link",
+          "source_url": "https://www.windy.com/-Webcams/webcams?34.03,74.37,11"
+        }
+      ]
+    }
+  ]
+}
