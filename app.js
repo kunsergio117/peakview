@@ -637,7 +637,8 @@ async function bootstrap() {
   }
 
   try {
-    const resp = await fetch("./data/mountains.json", { cache: "no-store" });
+    const cacheKey = Math.floor(Date.now() / 300000);
+    const resp = await fetch(`./data/mountains.json?t=${cacheKey}`, { cache: "no-store" });
     const data = await resp.json();
     state.locations = data.locations || [];
 
