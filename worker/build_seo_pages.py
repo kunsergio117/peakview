@@ -11,6 +11,7 @@ from __future__ import annotations
 import argparse
 import html
 import json
+import os
 import re
 from collections import defaultdict
 from pathlib import Path
@@ -38,10 +39,23 @@ def vis_badge_class(status: str) -> str:
     return "badge-cloudy"
 
 
-def render_page(title: str, description: str, canonical_path: str, base_url: str, body: str, depth: int = 2) -> str:
+def render_page(
+    title: str,
+    description: str,
+    canonical_path: str,
+    base_url: str,
+    body: str,
+    depth: int = 2,
+    json_ld: dict[str, Any] | None = None,
+) -> str:
     prefix = "../" * depth
     canonical = f"{base_url.rstrip('/')}{canonical_path}" if base_url else ""
     canonical_tag = f'<link rel="canonical" href="{esc(canonical)}">' if canonical else ""
+    ld_tag = (
+        f'<script type="application/ld+json">{json.dumps(json_ld, ensure_ascii=False)}</script>'
+        if json_ld
+        else ""
+    )
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -53,7 +67,8 @@ def render_page(title: str, description: str, canonical_path: str, base_url: str
   <meta property="og:title" content="{esc(title)}">
   <meta property="og:description" content="{esc(description)}">
   <meta property="og:type" content="website">
-  <link rel="stylesheet" href="{prefix}styles.css">
+  {ld_tag}
+  <link rel="stylesheet" href="{prefix}styles.css?v=8">
 </head>
 <body class="seo-body">
   <header class="seo-header">
@@ -204,6 +219,22 @@ def build_peak_page(
     </section>
     """
 
+    page_url = f"{base_url.rstrip('/')}/cam/{loc['id']}/" if base_url else ""
+    json_ld = {
+        "@context": "https://schema.org",
+        "@type": "TouristAttraction",
+        "name": loc["name"],
+        "description": f"Live mountain webcams and weather forecast for {loc['name']} ({loc['elevation_m']}m, {loc['region']}, {loc['country']}).",
+        "geo": {
+            "@type": "GeoCoordinates",
+            "latitude": loc["lat"],
+            "longitude": loc["lng"],
+            "elevation": f"{loc['elevation_m']} m",
+        },
+    }
+    if page_url:
+        json_ld["url"] = page_url
+
     return render_page(
         title=f"{loc['name']} Live Cam, Snow & Visibility Forecast | PeakView",
         description=f"Live webcam links and mountain weather for {loc['name']} ({loc['elevation_m']}m, {loc['region']}): {temp}C, {cloud}% cloud cover, {snow}cm 24h snow.",
@@ -211,6 +242,7 @@ def build_peak_page(
         base_url=base_url,
         body=body,
         depth=2,
+        json_ld=json_ld,
     )
 
 
@@ -364,16 +396,48 @@ def build_all(data_path: Path, web_dir: Path, base_url: str = "") -> None:
     sitemap_line = f"Sitemap: {base}/sitemap.xml\n" if base else ""
     (web_dir / "robots.txt").write_text(f"User-agent: *\nAllow: /\n{sitemap_line}", encoding="utf-8")
 
-    print(f"Built {len(locations)} peak pages, {len(by_region)} region pages, directory, and sitemap.")
+    # AI-crawler friendly llms.txt index
+    countries_count = len({loc["country"] for loc in locations})
+    total_embeds = sum(1 for loc in locations for c in loc.get("cams", []) if c.get("embed_url"))
+    region_lines = "\n".join(
+        f"- [{r}]({base}/region/{slugify(r)}/): {len(peaks)} mountain hubs"
+        for r, peaks in sorted(by_region.items(), key=lambda kv: -len(kv[1]))
+    )
+    llms_txt = f"""# PeakView — Global Mountain Live Cam & Conditions Map
+
+> Free, zero-cost interactive world map tracking {len(locations)} mountain peaks and ski resorts across {countries_count} countries, with {total_embeds} live embedded webcams, 24-hour snowfall estimates, freezing levels, summit cloud cover, and client-side solar daylight indicators.
+
+## Key Pages
+- [Interactive World Map]({base}/): MapLibre GL JS map with Winter Snow mode and Hiking & Views mode.
+- [Global Mountain Directory]({base}/directory/): Browse all tracked mountains and ski resorts by region.
+- [Live Conditions JSON]({base}/data/mountains.json): Structured mountain telemetry and camera feeds.
+- [XML Sitemap]({base}/sitemap.xml): Full index of all {len(locations)} mountain pages and {len(by_region)} regional reports.
+
+## Mountain Regions
+{region_lines}
+
+## Data Sources & Attribution
+- Weather forecasts: MET Norway Locationforecast 2.0 (CC BY 4.0)
+- Live webcams: Windy Webcams API v3, YouTube Live, and official resort portals
+- Base maps: OpenFreeMap / OpenStreetMap / OpenTopoMap
+"""
+    (web_dir / "llms.txt").write_text(llms_txt, encoding="utf-8")
+
+    print(f"Built {len(locations)} peak pages, {len(by_region)} region pages, directory, llms.txt, and sitemap.")
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Build static SEO pages for PeakView.")
     parser.add_argument("--data", type=Path, default=DEFAULT_DATA)
     parser.add_argument("--web", type=Path, default=DEFAULT_WEB)
-    parser.add_argument("--base-url", type=str, default="https://kunsergio117.github.io/peakview")
+    parser.add_argument("--base-url", type=str, default="")
     args = parser.parse_args()
-    build_all(args.data, args.web, base_url=args.base_url)
+    base_url = (
+        args.base_url.strip()
+        or os.environ.get("CF_PAGES_URL", "").strip()
+        or "https://kunsergio117.github.io/peakview"
+    )
+    build_all(args.data, args.web, base_url=base_url)
 
 
 if __name__ == "__main__":
