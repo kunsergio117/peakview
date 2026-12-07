@@ -327,7 +327,7 @@ function renderSidebar() {
             <span>${esc(c.temp_c ?? "--")}&deg;C</span>
           </span>
           <span class="peak-item-meta">
-            <span>${esc(loc.region)}, ${esc(loc.country)}</span>
+            <span>${esc(formatRegionCountry(loc))}</span>
             <span>${esc(metric)}</span>
           </span>
         </button>
@@ -367,8 +367,7 @@ function renderMapMarkers() {
 
     const el = document.createElement("button");
     el.type = "button";
-    el.className = `resort-pin${loc.id === state.selectedId ? " selected" : ""}`;
-    el.style.backgroundColor = appearance.color;
+    el.className = `resort-pin-wrap${loc.id === state.selectedId ? " selected" : ""}`;
     el.setAttribute("aria-label", `${loc.name} (${appearance.label})`);
 
     const dotHtml = hasEmbed ? `<span class="pin-cam-dot" title="Live video stream"></span>` : "";
@@ -378,9 +377,11 @@ function renderMapMarkers() {
         : `${loc.name} • ${c.visibility_status || "--"} (${c.cloud_cover_pct ?? "--"}% cloud)`;
 
     el.innerHTML = `
-      ${dotHtml}
-      <span>${esc(appearance.label)}</span>
-      <span class="pin-tooltip">${esc(tipText)}</span>
+      <span class="resort-pin" style="background-color:${appearance.color}">
+        ${dotHtml}
+        <span>${esc(appearance.label)}</span>
+        <span class="pin-tooltip">${esc(tipText)}</span>
+      </span>
     `;
 
     el.addEventListener("click", (e) => {
@@ -394,6 +395,14 @@ function renderMapMarkers() {
 
     state.markers.push(marker);
   });
+}
+
+function formatRegionCountry(loc) {
+  if (!loc.region) return loc.country || "";
+  if (loc.country && loc.region.toLowerCase().includes(loc.country.toLowerCase())) {
+    return loc.region;
+  }
+  return loc.country ? `${loc.region}, ${loc.country}` : loc.region;
 }
 
 function selectPeak(id, fly = false) {
@@ -423,7 +432,7 @@ function renderDrawer(loc) {
   const elevFt = Math.round(loc.elevation_m * 3.28084);
 
   document.getElementById("drawer-title").textContent = loc.name;
-  document.getElementById("drawer-subtitle").textContent = `${loc.region}, ${loc.country} • ${localTime}`;
+  document.getElementById("drawer-subtitle").textContent = `${formatRegionCountry(loc)} • ${localTime}`;
   document.getElementById("drawer-badges").innerHTML = `
     <span class="badge ${visBadgeClass(vis)}">${esc(vis)}</span>
     <span class="badge ${solar.badgeClass}">${esc(solar.status)}</span>
