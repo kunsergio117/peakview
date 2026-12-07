@@ -13,6 +13,7 @@ import datetime as dt
 import json
 import os
 import re
+import sys
 import time
 from collections import defaultdict
 from pathlib import Path
@@ -20,10 +21,14 @@ from typing import Any
 
 import requests
 
+if hasattr(sys.stdout, "reconfigure"):
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+
 ROOT_DIR = Path(__file__).resolve().parent.parent
 DEFAULT_SEED = Path(__file__).resolve().parent / "seed_mountains.json"
 DEFAULT_OUT = ROOT_DIR / "web" / "data" / "mountains.json"
 CACHE_PATH = Path(__file__).resolve().parent / ".cache" / "met_cache.json"
+WINDY_CACHE_PATH = Path(__file__).resolve().parent / ".cache" / "windy_cache.json"
 
 MET_URL = "https://api.met.no/weatherapi/locationforecast/2.0/compact"
 USER_AGENT = "PeakViewMap/1.0 (https://github.com/kunsergio117/peakview)"
@@ -284,25 +289,54 @@ def resolve_youtube_live(session: requests.Session, cam: dict[str, Any]) -> dict
 
 
 def fetch_windy_cams(
-    session: requests.Session, lat: float, lng: float, api_key: str
+    session: requests.Session,
+    lat: float,
+    lng: float,
+    api_key: str,
+    windy_cache: dict[str, Any],
 ) -> list[dict[str, Any]]:
     if not api_key:
         return []
+    key = f"{lat:.3f},{lng:.3f}"
+    now = dt.datetime.now(dt.timezone.utc)
+    cached = windy_cache.get(key)
+    if cached and cached.get("expires_at"):
+        try:
+            if parse_iso(cached["expires_at"]) > now:
+                return cached["cams"]
+        except ValueError:
+            pass
+
     url = "https://api.windy.com/webcams/api/v3/webcams"
     params = {
-        "nearby": f"{lat},{lng},15",
-        "limit": 2,
-        "include": "urls,player",
+        "nearby": f"{lat},{lng},30",
+        "limit": 3,
+        "include": "urls,player,images",
     }
     try:
-        resp = session.get(url, params=params, headers={"x-windy-api-key": api_key}, timeout=10)
+        resp = session.get(url, params=params, headers={"x-windy-api-key": api_key}, timeout=12)
         if resp.status_code != 200:
-            return []
+            print(f"  [warn] Windy HTTP {resp.status_code} for {key}")
+            return cached["cams"] if cached else []
         cams = []
         for item in resp.json().get("webcams", []):
-            player = item.get("player", {}).get("day", {})
-            embed = player.get("embed") if isinstance(player, dict) else None
-            detail = item.get("urls", {}).get("detail")
+            if item.get("status") and item.get("status") != "active":
+                continue
+            player = item.get("player") or {}
+            # Windy API v3 returns direct URL strings under player.live / player.day / player.month
+            embed = None
+            if isinstance(player, dict):
+                live_val = player.get("live")
+                day_val = player.get("day")
+                if isinstance(live_val, str) and live_val:
+                    embed = live_val
+                elif isinstance(day_val, str) and day_val:
+                    embed = day_val
+                elif isinstance(day_val, dict):
+                    embed = day_val.get("embed")
+
+            urls = item.get("urls") or {}
+            detail = urls.get("detail") or urls.get("provider")
             if embed or detail:
                 cams.append(
                     {
@@ -312,21 +346,28 @@ def fetch_windy_cams(
                         "source_url": detail or f"https://www.windy.com/-Webcams/webcams?{lat},{lng},11",
                     }
                 )
+        windy_cache[key] = {
+            "expires_at": (now + dt.timedelta(hours=6)).isoformat(),
+            "cams": cams,
+        }
+        time.sleep(0.08)
         return cams
-    except requests.RequestException:
-        return []
+    except requests.RequestException as exc:
+        print(f"  [warn] Windy request failed for {key}: {exc}")
+        return cached["cams"] if cached else []
 
 
 def run(seed_path: Path, out_path: Path, skip_youtube: bool = False) -> None:
     seed = json.loads(seed_path.read_text(encoding="utf-8"))
     locations = seed.get("locations", [])
     cache = load_cache(CACHE_PATH)
+    windy_cache = load_cache(WINDY_CACHE_PATH)
     windy_key = os.environ.get("WINDY_API_KEY", "").strip()
 
     session = requests.Session()
     enriched: list[dict[str, Any]] = []
 
-    print(f"Fetching MET Norway conditions for {len(locations)} mountains...")
+    print(f"Fetching MET Norway conditions for {len(locations)} mountains (Windy={'on' if windy_key else 'off'})...")
     for idx, loc in enumerate(locations, start=1):
         payload = fetch_met_forecast(
             session,
@@ -346,7 +387,10 @@ def run(seed_path: Path, out_path: Path, skip_youtube: bool = False) -> None:
             cams.append(clean_cam)
 
         if windy_key:
-            cams.extend(fetch_windy_cams(session, float(loc["lat"]), float(loc["lng"]), windy_key))
+            windy_cams = fetch_windy_cams(session, float(loc["lat"]), float(loc["lng"]), windy_key, windy_cache)
+            # Put embeddable Windy cams near the top so users see live players immediately
+            if windy_cams:
+                cams = windy_cams + cams
 
         item = {
             "id": loc["id"],
@@ -367,9 +411,12 @@ def run(seed_path: Path, out_path: Path, skip_youtube: bool = False) -> None:
         status = summary.get("visibility_status", "Unknown")
         temp = summary.get("temp_c", "?")
         snow = summary.get("snow_24h_cm", "?")
-        print(f"  [{idx}/{len(locations)}] {loc['name']}: {temp}C, snow24h={snow}cm, {status}")
+        embed_cnt = sum(1 for c in cams if c.get("embed_url"))
+        print(f"  [{idx}/{len(locations)}] {loc['name']}: {temp}C, snow24h={snow}cm, {status}, embeds={embed_cnt}")
 
     save_cache(CACHE_PATH, cache)
+    if windy_key:
+        save_cache(WINDY_CACHE_PATH, windy_cache)
 
     output = {
         "generated_at": dt.datetime.now(dt.timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z"),
