@@ -37,7 +37,10 @@ const state = {
   map: null,
   mapReady: false,
   markers: [],
-  forecastCache: new Map()
+  forecastCache: new Map(),
+  geocodeCache: new Map(),
+  geocodedPlace: null,
+  geocodeSeq: 0
 };
 
 function esc(str) {
@@ -170,6 +173,24 @@ function toGeoJSON(locations) {
   };
 }
 
+function haversineKm(lat1, lng1, lat2, lng2) {
+  const rad = Math.PI / 180;
+  const dLat = (lat2 - lat1) * rad;
+  const dLng = (lng2 - lng1) * rad;
+  const a =
+    Math.sin(dLat / 2) ** 2 +
+    Math.cos(lat1 * rad) * Math.cos(lat2 * rad) * Math.sin(dLng / 2) ** 2;
+  return 6371 * 2 * Math.asin(Math.sqrt(a));
+}
+
+function getMapDisplayLocations() {
+  if (state.filtered.length > 0) return state.filtered;
+  if (state.geocodedPlace) {
+    return state.locations.filter(matchesConditionFilters);
+  }
+  return [];
+}
+
 function applyFilters() {
   const q = state.search.trim().toLowerCase();
   state.filtered = state.locations.filter((loc) => {
@@ -182,8 +203,88 @@ function applyFilters() {
     return matchesConditionFilters(loc);
   });
 
+  if (state.filtered.length > 0 || !q) {
+    state.geocodedPlace = null;
+  }
+
   document.getElementById("visible-count").textContent = `${state.filtered.length} peaks`;
   updateAreaBreadcrumb();
+  renderSidebar();
+  updateWebGLLayer();
+  renderViewportMarkers();
+}
+
+async function geocodeAndPan(query) {
+  const clean = query.trim();
+  if (clean.length < 2 || !state.map) return;
+
+  const seq = ++state.geocodeSeq;
+  const cacheKey = clean.toLowerCase();
+  let place = state.geocodeCache.get(cacheKey);
+
+  if (place === undefined) {
+    try {
+      const url = `https://photon.komoot.io/api/?q=${encodeURIComponent(clean)}&limit=1&lang=en`;
+      const resp = await fetch(url);
+      if (resp.ok) {
+        const data = await resp.json();
+        const feat = data.features?.[0];
+        if (feat) {
+          const [lng, lat] = feat.geometry.coordinates;
+          const p = feat.properties || {};
+          const labelParts = [p.name, p.country].filter(Boolean);
+          const uniqueParts = [...new Set(labelParts)];
+          place = {
+            query: clean,
+            label: uniqueParts.join(", ") || clean,
+            lat,
+            lng,
+            extent: Array.isArray(p.extent) && p.extent.length === 4 ? p.extent : null,
+            osmValue: p.osm_value || ""
+          };
+        } else {
+          place = null;
+        }
+      } else {
+        place = null;
+      }
+    } catch {
+      place = null;
+    }
+    state.geocodeCache.set(cacheKey, place);
+  }
+
+  // Ignore stale responses if user kept typing or matched resorts already
+  if (seq !== state.geocodeSeq || state.filtered.length > 0 || state.search.trim() !== clean) {
+    return;
+  }
+
+  state.geocodedPlace = place;
+  if (!place) {
+    renderSidebar();
+    return;
+  }
+
+  if (place.extent) {
+    const [minLng, maxLat, maxLng, minLat] = place.extent;
+    const spanLng = Math.abs(maxLng - minLng);
+    const spanLat = Math.abs(maxLat - minLat);
+    if (spanLng <= 45 && spanLat <= 35 && (spanLng > 0.01 || spanLat > 0.01)) {
+      state.map.fitBounds(
+        [
+          [minLng, minLat],
+          [maxLng, maxLat]
+        ],
+        { padding: 60, maxZoom: 9.5, duration: 850 }
+      );
+    } else {
+      const fallbackZoom = place.osmValue === "country" ? 5 : 7.5;
+      state.map.flyTo({ center: [place.lng, place.lat], zoom: fallbackZoom, duration: 850, essential: true });
+    }
+  } else {
+    state.map.flyTo({ center: [place.lng, place.lat], zoom: 7.5, duration: 850, essential: true });
+  }
+
   renderSidebar();
   updateWebGLLayer();
   renderViewportMarkers();
@@ -333,7 +434,51 @@ function renderSidebar() {
   }
 
   if (!state.filtered.length) {
-    listEl.innerHTML = `${areaShortcutsHtml}<p class="muted" style="padding:12px">No resorts match your current search or filters.</p>`;
+    if (state.geocodedPlace) {
+      const p = state.geocodedPlace;
+      const windyAreaUrl = `https://www.windy.com/-Webcams/webcams?${p.lat.toFixed(3)},${p.lng.toFixed(3)},8`;
+      const nearest = [...state.locations]
+        .map((loc) => ({
+          loc,
+          distKm: Math.round(haversineKm(p.lat, p.lng, loc.lat, loc.lng))
+        }))
+        .sort((a, b) => a.distKm - b.distKm)
+        .slice(0, 5);
+
+      const nearestHtml = nearest
+        .map(({ loc, distKm }) => {
+          const c = loc.conditions || {};
+          return `
+            <button type="button" class="peak-item" data-id="${esc(loc.id)}">
+              <span class="peak-item-top">
+                <span>${esc(loc.name)}</span>
+                <span>${distKm.toLocaleString()} km</span>
+              </span>
+              <span class="peak-item-meta">
+                <span>${esc(formatRegionCountry(loc))}</span>
+                <span>${esc(c.temp_c ?? "--")}&deg;C</span>
+              </span>
+            </button>
+          `;
+        })
+        .join("");
+
+      listEl.innerHTML = `
+        <div class="area-card" style="flex-direction:column;align-items:flex-start;gap:6px;">
+          <div class="area-card-name">Panned to ${esc(p.label)}</div>
+          <div class="area-card-sub">No tracked resorts directly inside this area yet.</div>
+          <a class="btn-secondary" style="width:100%;" href="${esc(windyAreaUrl)}" target="_blank" rel="noopener">Explore Nearby Cams on Windy &rarr;</a>
+        </div>
+        <div class="group-label" style="margin-top:8px;">Nearest Tracked Mountains</div>
+        ${nearestHtml}
+      `;
+      listEl.querySelectorAll(".peak-item").forEach((btn) => {
+        btn.addEventListener("click", () => selectPeak(btn.dataset.id, true));
+      });
+      return;
+    }
+
+    listEl.innerHTML = `${areaShortcutsHtml}<p class="muted" style="padding:12px">No matching resorts — searching map location...</p>`;
     wireAreaShortcuts(listEl);
     return;
   }
@@ -394,7 +539,8 @@ function renderViewportMarkers() {
   clearHtmlMarkers();
 
   const bounds = state.map.getBounds();
-  const inView = state.filtered.filter((loc) => bounds.contains([loc.lng, loc.lat]));
+  const displayLocs = getMapDisplayLocations();
+  const inView = displayLocs.filter((loc) => bounds.contains([loc.lng, loc.lat]));
 
   if (inView.length > MAX_HTML_PINS_IN_VIEW) {
     return;
@@ -442,7 +588,7 @@ function attachWebGLLayers() {
   if (!map.getSource("peaks")) {
     map.addSource("peaks", {
       type: "geojson",
-      data: toGeoJSON(state.filtered)
+      data: toGeoJSON(getMapDisplayLocations())
     });
   }
 
@@ -471,7 +617,7 @@ function updateWebGLLayer() {
   if (!state.map || !state.mapReady) return;
   const source = state.map.getSource("peaks");
   if (source) {
-    source.setData(toGeoJSON(state.filtered));
+    source.setData(toGeoJSON(getMapDisplayLocations()));
   }
 }
 
@@ -678,20 +824,27 @@ function wireEvents() {
       state.map?.flyTo({ center: [12, 28], zoom: 1.6, essential: true });
       return;
     }
-    if (trimmed.length >= 2 && state.filtered.length > 0 && state.filtered.length < state.locations.length * 0.7) {
+    if (state.filtered.length > 0 && trimmed.length >= 2 && state.filtered.length < state.locations.length * 0.7) {
       searchPanTimer = setTimeout(() => {
         panToLocations(state.filtered);
       }, 320);
+    } else if (state.filtered.length === 0 && trimmed.length >= 3) {
+      searchPanTimer = setTimeout(() => {
+        geocodeAndPan(trimmed);
+      }, 450);
     }
   });
 
   document.getElementById("search-input").addEventListener("keydown", (e) => {
-    if (e.key === "Enter" && state.filtered.length > 0) {
+    if (e.key === "Enter") {
       clearTimeout(searchPanTimer);
+      const trimmed = state.search.trim();
       if (state.filtered.length === 1) {
         selectPeak(state.filtered[0].id, true);
-      } else {
+      } else if (state.filtered.length > 1) {
         panToLocations(state.filtered);
+      } else if (trimmed.length >= 2) {
+        geocodeAndPan(trimmed);
       }
     }
   });
